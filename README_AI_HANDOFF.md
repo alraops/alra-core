@@ -1,0 +1,152 @@
+# README_AI_HANDOFF — ALRA / EVE / LOPTR Living Context & Architecture Recap
+
+> **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/alra-hq/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
+> **Companion HQ Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/alra-hq/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/alra-hq/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/alra-hq/strategy/alra_v5_0)  
+> **Last Updated:** `2026-12-25` (as of `eve v1.189.0` / `eitri v2.68.0` / `ALRA OS v5.0`)  
+> **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
+
+---
+
+## 1. Identity, Philosophy & Active Ventures (`ALRA LLC OS v5.0`)
+
+Canonical business docs live at `/Users/Main/projects/Advanced Vibe Coding/alra-hq/strategy/alra_v5_0/` (symlinked on Desktop at `/Users/Main/Desktop/alra/alra MD docs/alra_v5_0/`, containing `README_v5_0.md`, `AlRa_Canonical_Facts_v5_0.md`, `AlRa_Pacing_and_Distribution_v5_0.md`), superseding `alra_v4_0/`.
+
+- **Operator & Thesis:** U.S.-based founder (`Alberto`), technical quality background (**Figma** day job = walled `MONDAY` runway), building on a **shoestring budget** at the intersection of **technology, storytelling, design, and creative media**. Zero client consulting / agency work.
+- **Core Bottleneck Rule (Distribution > Drafting):** Creating in private or sharing only with busy friends does not compound. Work is only done once shipped to a **real public audience** (audio, visual, web, app, or game first; physical products later once distribution justifies tooling).
+- **Entity & Desk Separation (Strict Firewalls):**
+  - **`ALRA LLC` (`alra.studio`):** Parent SFW holding umbrella.
+  - **`EVE` (Graduated / Independent):** Local-first AI companion + orchestration OS (`Dispatch` + `Main` + `iPhone` + scale-to-zero `RunPod` + allowlisted self-`SMS` backup). Supersedes retired `Arturito`.
+  - **`LOPTR` (Incubator & Production Studio Hierarchy):** Loki's other name. Holds **separate, non-merged wings** under one parent umbrella (preserve each wing's identity and boundaries):
+    - **Tech, Interfaces & Games Wing:** `Hovering` (fka `Deck`), `Eitri`, `video-games`, web/app tooling.
+    - **`Trickster` Wing (`Trickster.co/` — Absorbed):** Fiction, narrative storytelling, films, series, comics, and prints (*kept strictly separate from `Loopean`*).
+    - **`Loopean` Wing (`loopean-relay/` / `CHROS.co/` non-fiction essays — Absorbed):** Non-fiction video essays, commentary, and cultural analysis (*kept strictly separate from `Trickster`*).
+    - **Incubating Media Ventures:**
+      - **`MOGGY` (reborn from `Tuneout`):** Slow living, sleep/rest storytelling, publications, and future calm physical goods.
+      - **`OYELO`:** Free, zero-paywall AI-assisted audio news podcasts (multi-country/LatAm).
+      - **`PODIO` (legacy slug alias `callisto`):** Women's sports audio-first media & future merchandise.
+  - **`MONDAY` (Walled Employer Desk):** Figma day job (`Work_monday/`). Never mixes IP, code, or files with `ALRA LLC`.
+  - **`FRIDAY` (Personal OS):** Health, workouts, rest, continuous AI/tech edge learning, personal craft (writing/speaking/directing), relationships, and **strictly local-only** financial tracking (`~/.eve/progress.db`).
+  - **`NSFW` (Completely Air-Gapped Private Realm):** Isolated Peach Mode memory (`slug='nsfw'`), `/Volumes/Extreme SSD/NSFW/`, blocked outbound external sends, and strict 1-hour auto-purge on casual/NSFW uploads.
+- **Retired / Dismissed (Do Not Reactivate):** `Pa'lláYa` (Venezuela cross-border impractical from U.S.), `Amperion` & `v4.0 Chros` energy freight/tier (archived with `v4.0`), `Tuneout` (-> `MOGGY`), `Arturito` (-> `EVE`). *(Note: `Trickster` [fiction] and `Loopean` [non-fiction] are NOT dismissed—both were absorbed into `LOPTR` as separate, unmerged wings.)*
+
+---
+
+## 2. Repos, Verified Versions & Hardware Topology
+
+### Core Repositories (`/Users/Main/projects/Advanced Vibe Coding/`)
+| Component | Path | Latest Verified Commit / Version | Role |
+|---|---|---|---|
+| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `f15cf84` (`v1.189.0`) | Gateway (`:8787`), provider router, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
+| **Eitri** | `/Users/Main/projects/Advanced Vibe Coding/eitri` | `868857b` (`v2.68.0`) | 5-medium creative studio (storyboard puppets/OpenPose, LUSTIFY!/RealVis/Flux, Wan2.2, ACE-Step, NLE, Kokoro, Godot/HTML5, RunPod bridge) |
+| **Grimnir** | `/Users/Main/projects/Advanced Vibe Coding/grimnir` | `f8d3eca` (`v1.3.1`) | Asset indexer, duplicate/broken-file audit, Extreme SSD folder/cover hygiene, TrashGuard |
+| **Huginn + Munnin** | `/Users/Main/projects/Advanced Vibe Coding/huginn-munnin` | `d52991f` | Spec-first governance (`huginn_amend`, 6-layer `munnin_verify`, `huginn_bless`, `.spec/`) |
+| **Hovering** *(fka Deck by loptr)* | `/Users/Main/projects/Advanced Vibe Coding/Hovering` | `ac92a3b` (`v1.0.7` · `VERSION 1.0.8`) | Mac floating hover/dock/control station (replaces legacy `LOPTR.co/loptr-deck`) |
+| **SEIDR** | `/Users/Main/projects/Advanced Vibe Coding/seidr` | `1ec5ab7` (Active CLI/MCP) | Architecture, zero cross-imports, AST & 800-line file budget enforcer (`swift-spec-runner`) |
+
+### Standalone Apps & Utility Programs (`/Users/Main/projects/Advanced Vibe Coding/`)
+All reusable apps/tools live directly inside `/Users/Main/projects/Advanced Vibe Coding/` (each with its own `README_AI_HANDOFF.md` — never left inside `~/.gemini/`):
+- **SEO Lens (`seo-auditor/`, `a79cda6`):** Tauri 2 + Rust + React 19 SEO auditor & AI copilot (`/Users/Main/Desktop/SEO Lens.app`).
+- **Rain Mask Generator (`rain-mask-generator/`):** Offline deterministic weather particle MP4 loop generator (`/Users/Main/Desktop/RainMaker.app`).
+- **Mac Cleanup Advisor (`mac-cleanup-advisor/`):** Local Spotlight/Trash cleanup dashboard prototype (later ported into `grimnir`).
+- **Kokoro-Lite (`kokoro-lite/`) & `eve-kokoro/`:** Hybrid quantized ONNX TTS builder + standalone Apache/MIT C++ runtime (`bf_emma` / `ef_emma`).
+- **Eitri Creations Showcase (`eitri_all_creations_showcase/`):** Reference media renders across Eitri's 16 studios.
+
+### Project Renames, Wings & Legacy Aliases
+- `Deck` / `Deck by loptr` / `Atreyu` -> **`Hovering`** (`/Users/Main/projects/Advanced Vibe Coding/Hovering/`, supersedes `LOPTR.co/loptr-deck/`)
+- **`Trickster` (Fiction Wing)** + **`Loopean` (Non-Fiction / Video Essays Wing)** -> Absorbed into **`LOPTR`** (`/Users/Main/projects/Advanced Vibe Coding/LOPTR.co/`) as **separate wings of the same studio** (keep hierarchy distinct; never merge Fiction and Non-Fiction wings together)
+- `Tuneout` -> **`MOGGY`** (`/Users/Main/projects/Advanced Vibe Coding/MOGGY.studio/`)
+- `Arturito` -> **`EVE`** (`/Users/Main/projects/Advanced Vibe Coding/eve/`)
+- `Amperion` + `v4.0 Chros` (energy freight/tier) -> Parked / Dismissed (`alra_v4_0`)
+
+### Dual-Host + Cloud Compute Setup
+1. **`Dispatch` (16 GB Mac mini at `dispatch@100.112.181.103:8787`):**
+   - Runs always-on `eve-gateway` (`v1.189.0`), iOS PWA/WebSocket remote bridge, Kokoro TTS (`bf_emma` EN / `ef_emma` ES), Whisper CLI STT, and always-on small Ollama models: `qwen2.5:3b`, `qwen2.5:7b`, `qwen2.5vl:3b`, `huihui_ai/qwen3.5-abliterated:9b`.
+2. **`Main` (36 GB M4 Max Mac Studio + `/Volumes/Extreme SSD/`):**
+   - Hosts `/Applications/Eve.app`, Xcode / iOS builds, and **idle-only** heavy compute offload (`HIDIdleTime >= 300s`, 1-job lock): Ollama `qwen2.5-coder:14b`, `huihui_ai/qwen3-abliterated:32b`, `huihui_ai/qwen3-vl-abliterated:8b`, plus local FLUX/SDXL/Wan2.2 5B/ACE-Step 1.5/DeepFilterNet3/Real-ESRGAN/RIFE/Depth Anything V2.
+3. **`RunPod` (Serverless Flex GPU, `workersMin = 0` = `$0/hr` idle, `$15.00` cap):**
+   - `100 GB` EU-RO-1 network volume (`jx5dj4zo7q`) configured in `~/.eve/runpod_media.json` (`spent_usd: 0.4607` tracked so far):
+     - Images (`p9adw08mgvk3u6`): `FLUX.1-dev` + `LUSTIFY! v7 (GGWP)` (with OpenPose ControlNet + FaceID).
+     - Video (`8mvn1m1i69b5pk`): `Wan 2.2 14B` (I2V/T2V).
+     - Lip-sync (`66uup6swntk80b`): `LatentSync 1.5`.
+4. **Cloud Fallbacks:** OpenRouter (`openrouter/free`) and Google Gemini (`gemini-3.1-flash-lite`, `gemini-omni-1.2-flash`), gated cleanly out of NSFW turns.
+
+---
+
+## 3. Storage & Pipeline Rules (No Exceptions)
+
+- **Tiered Execution Priority:** **Tier 1 Local Deterministic** (`Eitri` DSP, COCO-18 OpenPose puppets, Midjourney cutout packs, `NLE`, `Grimnir`, `SEIDR`) -> **Tier 2 Local AI ($0)** (`Dispatch` / idle `Main`) -> **Tier 3 External AI / RunPod** (only when local cannot deliver or explicit ask).
+- **Stage Production Order:** Script & Beats -> Rough Storyboard (`Eitri` COCO-18 puppets + camera framing + `@Ref` cutouts) -> Hero Still #1 (locked face/consistency anchor) -> Remaining Sequenced Stills -> Voice Audio (when lip-synced) -> Video (`Wan 2.2`) -> Lip-Sync (`LatentSync 1.5`) -> Music/SFX/NLE Final Cut.
+- **Stage Gates & Human Control (`50% Hybrid` Default):**
+  - Scripts start `manual_only`; `Storyboard`, `Hero Still #1`, and `Stills` pause at checkpoints with horizontal stage-path cards and draggable/expandable Canvas inspection.
+  - Supports **`Approve Only`** (unlocks stage without auto-launching next), **`Approve & Continue`**, and **`Reject & Redo`**, plus per-item thumbs up/down + intentional attribution blame (feeding Genome Arena tuning without false self-poisoning), and up to `max_retries = 3` Best-of-3 recovery.
+- **Salesforce-Style Unified Storage (`/Volumes/Extreme SSD/`):**
+  - **SFW:** `/Volumes/Extreme SSD/ALRA Studio/` (`01 Audio & Music/`, `02 Video/`, `03 Images & Design/`, `04 Documents & Scripts/`, `Projects/<slug>/`).
+  - **NSFW:** `/Volumes/Extreme SSD/NSFW/` (identical category + `Projects/<slug>/` layout, physically separate).
+  - Every deliverable lives physically once inside a named deliverable subfolder under its Category (zero loose files at root), linked via 0-byte relative symlinks into `Projects/<slug>/`, with squircle `cover.png` + Finder folder icons.
+
+---
+
+## 4. Key Recent Changes & Current State (`v1.174` -> `v1.189.0`)
+
+- **Coffee Mode vs. Peach Mode (`v1.188.0–v1.189.0`, just finished today):**
+  - `Coffee Mode` = default composed/wry coworker baseline; `Peach Mode` (`🍑`, `peach mode`, `peach emoji`, plus Whisper STT variants like `beachy`/`pitchy`/`bitchy`, or `nsfw` Desk) = explicit adult lane routed locally to abliterated Qwen (`coffee mode` exits cleanly).
+  - **Latest Fix (`v1.189.0`):** Sending a photo inside Peach Mode (or SFW chat) with an empty caption, `🍑`, or casual comment now stays strictly conversational (`route_role = "talk"`, neutral `[ATTACHED IMAGE PATH]`, zero tools/studio-playbook hijack, zero fake *"let me run a quick pass with the local stack"* editing replies, and zero false `[Truth check: ...]` TTS prefixes on attached paths).
+- **Mobile & Privacy Upgrades (`v1.185.0–v1.187.0`):**
+  - Removed the `∞` continuous hands-free voice loop to prevent Dispatch RAM bloat; kept voice notes (`m4a`), text messages, in-bubble copy + thumbs up/down + feedback explanation, and Apple Vision OCR + VLM text extraction (`text_in_image`).
+  - Added **Files / Photos / Camera** picker (`EveIOSCameraPicker`) in `EveIOSApp`.
+  - Added **1-hour (`3600s`) NSFW TTL purge** (`purge_expired_nsfw_uploads`) on `/api/upload` + `media_provenance.jsonl` vs standard Dispatch retention for SFW uploads.
+  - SMS bridge remains active strictly on the owner's allowlisted number; Slack integration is left inactive/optional.
+- **Dashboards & Pacing (`v1.181.0`):**
+  - 7 Desks (`EVE`, `LOPTR`, `MOGGY`, `OYELO`, `PODIO`, `FRIDAY`, `MONDAY`) unified around Time Invested (Donut chart), Created, Shipped Publicly, and Readiness in `~/.eve/progress.db`, queryable by Eve and exportable as CSV.
+
+---
+
+## 5. Mandatory Engineering Workflow (Never Skip)
+
+Whenever editing code in `eve`, `eitri`, `grimnir`, `seidr`, `loptr-deck`, or `huginn-munnin`:
+1. **Strict Vertical Capability Slices:** Zero cross-imports between `slices/*` (route cross-slice calls through shared helpers/registry). Every Swift & Python source file MUST stay **`<= 800` lines**.
+2. **Huginn + Munnin Spec-First Governance:**
+   - Call `huginn_amend` (with target `unit_ids`) **before** editing code.
+   - Run full checks: `python3 scripts/qa_test_runner.py`, `python3 scripts/check_guide_tooltips.py`, `seidr verify --root . --format text`, and `cd swift_app && swift test` (when Swift changes).
+   - Run `munnin_verify(project_root=..., test_run=True)` (`0` findings, `unrecorded_drift_count: 0`), then `huginn_bless`.
+3. **Dual-Host Sync & App Builds (for `eve`):**
+   - Commit cleanly on `Main` and run `bash scripts/sync_dispatch.sh` (pushes `origin/main`, syncs Dispatch, restarts gateway `:8787`, verifies `/health` `spec_revision`).
+   - Only run `./scripts/build_eve_app.sh` or `./scripts/build_ios_app.sh` when `swift_app/` changes.
+
+---
+
+## 6. Current Frontiers & What We're Exploring Next
+
+- Brainstorming and refining new product/content ideas under **`ALRA v5.0`** (`MOGGY`, `OYELO`, `PODIO`, `LOPTR`, `Hovering`) with focus on shipping to real public audiences rather than private drafting.
+- End-to-end RunPod + Eitri test productions (`Script -> OpenPose Storyboard -> LUSTIFY!/FLUX Hero Anchor + Stills -> Wan 2.2 14B -> Kokoro -> LatentSync 1.5`) verifying timing, cost ledger accuracy, and zero-cross-contamination between `ALRA Studio/` and `NSFW/`.
+- Continuous hardening of Eve's multimodal photo/voice chat, Canvas stage approvals, and Dashboard pacing telemetry.
+
+---
+
+## 7. Quick Verification Commands (When Checking Live State)
+
+```bash
+# Check Dispatch live gateway & spec revision
+curl -s http://100.112.181.103:8787/health
+
+# Run Eve full QA + Guide/Tooltip + SEIDR + Swift suite
+cd "/Users/Main/projects/Advanced Vibe Coding/eve" && \
+  python3 scripts/qa_test_runner.py && \
+  python3 scripts/check_guide_tooltips.py && \
+  seidr verify --root . --format text && \
+  (cd swift_app && swift test)
+
+# Sync committed Eve changes to Dispatch live
+bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
+```
+
+---
+
+## 8. Living Update Log
+
+- **`2026-12-25` (3-Layer Git & Fresh-Chat Handoff Architecture):** Created private Git-backed Founder HQ repo `alra-hq/` (holding Master `README_AI_HANDOFF.md` symlinked at workspace root, `NOW.md`, `DECISIONS.md`, and `strategy/alra_v5_0` + `alra_v4_0` symlinked back to Desktop), secured `env-vars-copy.txt` at `~/.eve/env-vars-copy.txt` (`0600`), committed repo-level `README_AI_HANDOFF.md` files across clean repos, and initialized clean `.git` tracking for standalone tools & ventures.
+- **`2026-12-25` (Scratch Consolidation into `Advanced Vibe Coding/`):** Consolidated all standalone projects and source repos out of `~/.gemini/antigravity/scratch/` into `/Users/Main/projects/Advanced Vibe Coding/` (`seidr` merged with `swift-spec-runner` `1ec5ab7` + repointed `~/.local/bin/seidr` + kept `scratch/swift-spec-runner` symlink solely for `Hovering/Package.swift`; plus `seo-auditor`, `rain-mask-generator`, `mac-cleanup-advisor`, `kokoro-lite`, `eve-kokoro`, and `eitri_all_creations_showcase`), gave every moved folder a `README_AI_HANDOFF.md`, and hardened `~/.gemini/GEMINI.md` + `project-recap` so zero future recaps or programs are saved under `~/.gemini/`.
+- **`2026-12-25` (`LOPTR` Wing Hierarchy Fix):** Clarified across `alra_v5_0/` and project handoff docs that **`Trickster`** (Fiction Wing) and **`Loopean`** (Non-Fiction / Video Essays Wing) are both absorbed under **`LOPTR`** as **separate wings of the same studio** (hierarchy preserved, never merged), distinct from parked `v4.0` energy brands (`Amperion` / `v4.0 Chros`).
+- **`2026-12-25` (All Projects Rollout):** Created per-project `README_AI_HANDOFF.md` files across all 17 non-archived folders under `/Users/Main/projects/Advanced Vibe Coding/` (`eve`, `eitri`, `Hovering`, `Hovering-Site`, `grimnir`, `huginn-munnin`, `seidr`, `agy-eve-bridge`, `founder-glue`, `ALRA`, `LOPTR.co`, `MOGGY.studio`, `universal-web-crawler`, `video-games`, plus parked/rename pointers in `CHROS.co`, `Trickster.co`, `loopean-relay`).
+- **`2026-12-25` (`Hovering 1.0.8` · Global `GEMINI.md` + `project-recap` skill):** Corrected `Deck by loptr` rename to **`Hovering`** (`/Users/Main/projects/Advanced Vibe Coding/Hovering/`, `ac92a3b` / `1.0.8`), added Project Renames & Legacy Aliases table, generalized `eve-project-recap` into universal **`project-recap`** skill (`~/.gemini/config/skills/project-recap/SKILL.md`), and added the global Living Project Recap & Handoff Rule to `~/.gemini/GEMINI.md` across all projects.
+- **`2026-12-25` (`eve v1.189.0`, `eitri v2.68.0`, `ALRA v5.0`):** Created `README_AI_HANDOFF.md` capturing entity/venture structure (`ALRA`, `EVE`, `LOPTR`, `MOGGY`, `OYELO`, `PODIO`, `MONDAY`, `FRIDAY`, `NSFW`), dual-host/RunPod inventory, Huginn/Munnin/SEIDR rules, Canvas/Hybrid gates, 1h NSFW purge, mobile Camera/Photos/Files upload UX, and Peach Mode conversational photo routing fixes (`v1.188–v1.189`).

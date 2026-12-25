@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+*env-vars*
+*.key
+*.pem
+*.p12
+*.db
+*.sqlite
+*.onnx
+*.bin
+*.mp4
+*.mov
+nsfw/
+NRW/
+__pycache__/
+*.pyc
