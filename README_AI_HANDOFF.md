@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2026-12-25` (as of `eve v1.190.0` / `eitri v2.69.0` / `ALRA OS v5.0`)  
+> **Last Updated:** `2026-12-25` (as of `eve v1.190.1` / `eitri v2.69.1` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -36,8 +36,8 @@ Canonical business docs live at `/Users/Main/projects/Advanced Vibe Coding/ALRA-
 ### Core Repositories (`/Users/Main/projects/Advanced Vibe Coding/`)
 | Component | Path | Latest Verified Commit / Version | Role |
 |---|---|---|---|
-| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.190.0` | Gateway (`:8787`), provider router, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
-| **Eitri** | `/Users/Main/projects/Advanced Vibe Coding/eitri` | `v2.69.0` | 5-medium creative studio (storyboard puppets/OpenPose, LUSTIFY!/RealVis/Flux, Wan2.2, ACE-Step, NLE, Kokoro, Godot/HTML5, RunPod bridge) |
+| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.190.1` | Gateway (`:8787`), provider router, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
+| **Eitri** | `/Users/Main/projects/Advanced Vibe Coding/eitri` | `v2.69.1` | 5-medium creative studio (storyboard puppets/OpenPose, LUSTIFY!/RealVis/Flux, Wan2.2, ACE-Step, NLE, Kokoro, Godot/HTML5, RunPod bridge) |
 | **Grimnir** | `/Users/Main/projects/Advanced Vibe Coding/grimnir` | `f8d3eca` (`v1.3.1`) | Asset indexer, duplicate/broken-file audit, Extreme SSD folder/cover hygiene, TrashGuard |
 | **Huginn + Munnin** | `/Users/Main/projects/Advanced Vibe Coding/huginn-munnin` | `d52991f` | Spec-first governance (`huginn_amend`, 6-layer `munnin_verify`, `huginn_bless`, `.spec/`) |
 | **Hovering** *(fka Deck by loptr)* | `/Users/Main/projects/Advanced Vibe Coding/Hovering` | `ac92a3b` (`v1.0.7` · `VERSION 1.0.8`) | Mac floating hover/dock/control station (replaces legacy `LOPTR.co/loptr-deck`) |
@@ -145,6 +145,7 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 
 ## 8. Living Update Log
 
+- **`2026-12-25` (`eve v1.190.1`, `eitri v2.69.1` — Cutout Body/Pose OpenPose Mapping, Wardrobe/Furniture Auto-Select & Interactive Prompt Checklist):** Preserved cutout COCO-18 keypoints, `role`, `sub_role`, and dimensions in `eitri` `normalize_shots` + `export_openpose_action`; wired `eve` `cast_selector.py`, `storyboard_director.py`, `production_pipeline.py`, and `creative_seidr.py` to auto-select incoming `poses`, `wardrobe_refs`, and `furniture`/`fg_` overlays and count `image` character stamps as staged actors; added `PROMPT_CHECKLIST.html` (27 interactive prompts, `localStorage` + JSON export/import) in `Desktop/eitri-stage-inbox/`.
 - **`2026-12-25` (`eve v1.190.0`, `eitri v2.69.0` — Clean Puppets, Photoreal Cutout Inbox, Creative SEIDR & Contextual Canvas Review):** Added `minimal_figure` puppets (removing phantom skirt bleed), non-twin Midjourney face pack auto-casting (`shared/cast_selector.py`), upgraded `Desktop/eitri-stage-inbox/slicer.py` (`v2.4.0`) + Apple Vision cutout & COCO-18 OpenPose extraction for bodies/poses/props/tools/vehicles/furniture + `PHOTOREALISTIC_PROMPTS.md`, deterministic split-screen seam QC (`shared/visual_seam_qc.py`), Creative SEIDR scene contract + Error/Warning QC (`shared/creative_seidr.py`), photorealistic storyboard `ref`+OpenPose RunPod blending, and cascading Prerequisite Context + SEIDR checklist UI in `CanvasInspectorView.swift` & `ApprovalBannerView.swift`.
 - **`2026-12-25` (3-Layer Git & Fresh-Chat Handoff Architecture):** Created private Git-backed core context repo `ALRA-core/` (holding Master `README_AI_HANDOFF.md` symlinked at workspace root, `NOW.md`, `DECISIONS.md`, and `strategy/alra_v5_0` + `alra_v4_0` symlinked back to Desktop), secured `env-vars-copy.txt` at `~/.eve/env-vars-copy.txt` (`0600`), committed repo-level `README_AI_HANDOFF.md` files across clean repos, and initialized clean `.git` tracking for standalone tools & ventures.
 - **`2026-12-25` (Scratch Consolidation into `Advanced Vibe Coding/`):** Consolidated all standalone projects and source repos out of `~/.gemini/antigravity/scratch/` into `/Users/Main/projects/Advanced Vibe Coding/` (`seidr` merged with `swift-spec-runner` `1ec5ab7` + repointed `~/.local/bin/seidr` + kept `scratch/swift-spec-runner` symlink solely for `Hovering/Package.swift`; plus `seo-auditor`, `rain-mask-generator`, `mac-cleanup-advisor`, `kokoro-lite`, `eve-kokoro`, and `eitri_all_creations_showcase`), gave every moved folder a `README_AI_HANDOFF.md`, and hardened `~/.gemini/GEMINI.md` + `project-recap` so zero future recaps or programs are saved under `~/.gemini/`.
