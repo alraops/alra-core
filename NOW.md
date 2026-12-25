@@ -4,7 +4,7 @@
 
 ## Top 3 Active Priorities
 1. **Shipping & Distribution (`ALRA v5.0`):** Push real public outputs across `MOGGY` (slow-living content), `OYELO` (free audio news), and `PODIO` (women's sports audio-first) instead of unshipped private drafts.
-2. **Production Studio Reliability (`eve v1.190.1` + `eitri v2.69.1` + `RunPod`):** Complete & verify end-to-end RunPod + Eitri test productions (`Script -> OpenPose Storyboard -> LUSTIFY!/FLUX Hero Anchor + Stills -> Wan 2.2 14B -> Kokoro -> LatentSync 1.5`) using clean `minimal_figure` / Midjourney body/pose cutout puppets (`PROMPT_CHECKLIST.html` in `Desktop/eitri-stage-inbox/`), Creative SEIDR gates, and Canvas prerequisite review (`$15.00` cap), maintaining strict `ALRA Studio/` vs. `NSFW/` separation.
+2. **Production Studio Reliability (`eve v1.191.1` + `eitri v2.69.2` + `RunPod`):** Complete & verify end-to-end RunPod + Eitri test productions (`Script -> OpenPose Storyboard -> LUSTIFY!/FLUX Hero Anchor + Stills -> Wan 2.2 14B -> Kokoro -> LatentSync 1.5`) using clean `minimal_figure` / modular headless-body + swappable-face Midjourney cutouts (`slicer.py v2.5.0` & `PROMPT_CHECKLIST.html` in `Desktop/eitri-stage-inbox/`), Creative SEIDR gates, and Canvas prerequisite review (`$15.00` cap), maintaining strict `ALRA Studio/` vs. `NSFW/` separation.
 3. **Ecosystem & Session Workflow Hygiene:** Operate on **1 Task = 1 Fresh Chat** anchored on Git-tracked `README_AI_HANDOFF.md` files, keeping WIP clean (finish/merge `Hovering` `v1.147.0` WIP cleanly when resuming `Hovering`).
 
 ## Active Uncommitted / In-Flight WIP Note
