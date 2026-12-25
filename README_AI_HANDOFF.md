@@ -1,7 +1,7 @@
 # README_AI_HANDOFF — ALRA / EVE / LOPTR Living Context & Architecture Recap
 
-> **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/alra-hq/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
-> **Companion HQ Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/alra-hq/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/alra-hq/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/alra-hq/strategy/alra_v5_0)  
+> **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
+> **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
 > **Last Updated:** `2026-12-25` (as of `eve v1.189.0` / `eitri v2.68.0` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
@@ -9,7 +9,7 @@
 
 ## 1. Identity, Philosophy & Active Ventures (`ALRA LLC OS v5.0`)
 
-Canonical business docs live at `/Users/Main/projects/Advanced Vibe Coding/alra-hq/strategy/alra_v5_0/` (symlinked on Desktop at `/Users/Main/Desktop/alra/alra MD docs/alra_v5_0/`, containing `README_v5_0.md`, `AlRa_Canonical_Facts_v5_0.md`, `AlRa_Pacing_and_Distribution_v5_0.md`), superseding `alra_v4_0/`.
+Canonical business docs live at `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/strategy/alra_v5_0/` (symlinked on Desktop at `/Users/Main/Desktop/alra/alra MD docs/alra_v5_0/`, containing `README_v5_0.md`, `AlRa_Canonical_Facts_v5_0.md`, `AlRa_Pacing_and_Distribution_v5_0.md`), superseding `alra_v4_0/`.
 
 - **Operator & Thesis:** U.S.-based founder (`Alberto`), technical quality background (**Figma** day job = walled `MONDAY` runway), building on a **shoestring budget** at the intersection of **technology, storytelling, design, and creative media**. Zero client consulting / agency work.
 - **Core Bottleneck Rule (Distribution > Drafting):** Creating in private or sharing only with busy friends does not compound. Work is only done once shipped to a **real public audience** (audio, visual, web, app, or game first; physical products later once distribution justifies tooling).
@@ -42,7 +42,7 @@ Canonical business docs live at `/Users/Main/projects/Advanced Vibe Coding/alra-
 | **Huginn + Munnin** | `/Users/Main/projects/Advanced Vibe Coding/huginn-munnin` | `d52991f` | Spec-first governance (`huginn_amend`, 6-layer `munnin_verify`, `huginn_bless`, `.spec/`) |
 | **Hovering** *(fka Deck by loptr)* | `/Users/Main/projects/Advanced Vibe Coding/Hovering` | `ac92a3b` (`v1.0.7` · `VERSION 1.0.8`) | Mac floating hover/dock/control station (replaces legacy `LOPTR.co/loptr-deck`) |
 | **SEIDR** | `/Users/Main/projects/Advanced Vibe Coding/seidr` | `1ec5ab7` (Active CLI/MCP) | Architecture, zero cross-imports, AST & 800-line file budget enforcer (`swift-spec-runner`) |
-| **ALRA HQ** *(Private)* | `/Users/Main/projects/Advanced Vibe Coding/alra-hq` | Private HQ Repo | Master `README_AI_HANDOFF.md`, `NOW.md`, `DECISIONS.md`, & `strategy/alra_v5_0/` |
+| **ALRA Core** *(Private)* | `/Users/Main/projects/Advanced Vibe Coding/ALRA-core` | Private Core Repo | Master `README_AI_HANDOFF.md`, `NOW.md`, `DECISIONS.md`, & `strategy/alra_v5_0/` |
 
 ### Standalone Apps & Utility Programs (`/Users/Main/projects/Advanced Vibe Coding/`)
 All reusable apps/tools live directly inside `/Users/Main/projects/Advanced Vibe Coding/` (each with its own `README_AI_HANDOFF.md` — never left inside `~/.gemini/`):
@@ -145,7 +145,7 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 
 ## 8. Living Update Log
 
-- **`2026-12-25` (3-Layer Git & Fresh-Chat Handoff Architecture):** Created private Git-backed Founder HQ repo `alra-hq/` (holding Master `README_AI_HANDOFF.md` symlinked at workspace root, `NOW.md`, `DECISIONS.md`, and `strategy/alra_v5_0` + `alra_v4_0` symlinked back to Desktop), secured `env-vars-copy.txt` at `~/.eve/env-vars-copy.txt` (`0600`), committed repo-level `README_AI_HANDOFF.md` files across clean repos, and initialized clean `.git` tracking for standalone tools & ventures.
+- **`2026-12-25` (3-Layer Git & Fresh-Chat Handoff Architecture):** Created private Git-backed core context repo `ALRA-core/` (holding Master `README_AI_HANDOFF.md` symlinked at workspace root, `NOW.md`, `DECISIONS.md`, and `strategy/alra_v5_0` + `alra_v4_0` symlinked back to Desktop), secured `env-vars-copy.txt` at `~/.eve/env-vars-copy.txt` (`0600`), committed repo-level `README_AI_HANDOFF.md` files across clean repos, and initialized clean `.git` tracking for standalone tools & ventures.
 - **`2026-12-25` (Scratch Consolidation into `Advanced Vibe Coding/`):** Consolidated all standalone projects and source repos out of `~/.gemini/antigravity/scratch/` into `/Users/Main/projects/Advanced Vibe Coding/` (`seidr` merged with `swift-spec-runner` `1ec5ab7` + repointed `~/.local/bin/seidr` + kept `scratch/swift-spec-runner` symlink solely for `Hovering/Package.swift`; plus `seo-auditor`, `rain-mask-generator`, `mac-cleanup-advisor`, `kokoro-lite`, `eve-kokoro`, and `eitri_all_creations_showcase`), gave every moved folder a `README_AI_HANDOFF.md`, and hardened `~/.gemini/GEMINI.md` + `project-recap` so zero future recaps or programs are saved under `~/.gemini/`.
 - **`2026-12-25` (`LOPTR` Wing Hierarchy Fix):** Clarified across `alra_v5_0/` and project handoff docs that **`Trickster`** (Fiction Wing) and **`Loopean`** (Non-Fiction / Video Essays Wing) are both absorbed under **`LOPTR`** as **separate wings of the same studio** (hierarchy preserved, never merged), distinct from parked `v4.0` energy brands (`Amperion` / `v4.0 Chros`).
 - **`2026-12-25` (All Projects Rollout):** Created per-project `README_AI_HANDOFF.md` files across all 17 non-archived folders under `/Users/Main/projects/Advanced Vibe Coding/` (`eve`, `eitri`, `Hovering`, `Hovering-Site`, `grimnir`, `huginn-munnin`, `seidr`, `agy-eve-bridge`, `founder-glue`, `ALRA`, `LOPTR.co`, `MOGGY.studio`, `universal-web-crawler`, `video-games`, plus parked/rename pointers in `CHROS.co`, `Trickster.co`, `loopean-relay`).
