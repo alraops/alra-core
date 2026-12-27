@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2026-12-27` (as of `eve v1.199.0` / `eitri v2.113.4` / `ALRA OS v5.0`)  
+> **Last Updated:** `2026-12-27` (as of `eve v1.199.1` / `eitri v2.113.4` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -36,7 +36,7 @@ Canonical business docs live at `/Users/Main/projects/Advanced Vibe Coding/ALRA-
 ### Core Repositories (`/Users/Main/projects/Advanced Vibe Coding/`)
 | Component | Path | Latest Verified Commit / Version | Role |
 |---|---|---|---|
-| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.199.0` | Gateway (`:8787`), provider router, COO plans/variance, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
+| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.199.1` | Gateway (`:8787`), provider router, COO plans/variance, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
 | **Eitri** | `/Users/Main/projects/Advanced Vibe Coding/eitri` | `v2.113.0` | 5-medium creative studio (374 MPFB2 wardrobe/accessory packs, 45 hairstyles, 78 UV skins, 100 poses, 17 Blender/MPFB2 archetypes, `794` modularized headless/head 2.5D views across `15` 360° packs, 3-ring Pose Wheels + XYZ gizmos + Rotate Body, zero-idle-CPU `8820` 3D Pose viewport, OpenPose, LUSTIFY!/RealVis/Flux/NoobAI-XL, Wan2.2, ACE-Step, NLE, Kokoro, Godot/HTML5, RunPod bridge) |
 | **Grimnir** | `/Users/Main/projects/Advanced Vibe Coding/grimnir` | `f8d3eca` (`v1.3.1`) | Asset indexer, duplicate/broken-file audit, Extreme SSD folder/cover hygiene, TrashGuard |
 | **Huginn + Munnin** | `/Users/Main/projects/Advanced Vibe Coding/huginn-munnin` | `d52991f` | Spec-first governance (`huginn_amend`, 6-layer `munnin_verify`, `huginn_bless`, `.spec/`) |
