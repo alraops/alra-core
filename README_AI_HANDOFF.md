@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2026-12-28` (as of `eve v1.199.9` / `eitri v2.120.25` / `ALRA OS v5.0`)  
+> **Last Updated:** `2026-12-28` (as of `eve v1.199.10` / `eitri v2.120.25` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -36,7 +36,7 @@ Canonical business docs live at `/Users/Main/projects/Advanced Vibe Coding/ALRA-
 ### Core Repositories (`/Users/Main/projects/Advanced Vibe Coding/`)
 | Component | Path | Latest Verified Commit / Version | Role |
 |---|---|---|---|
-| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.199.6` | Gateway (`:8787`), provider router, COO plans/variance, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
+| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.199.10` | Gateway (`:8787`), provider router, COO plans/variance, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
 | **Eitri** | `/Users/Main/projects/Advanced Vibe Coding/eitri` | `v2.120.25` | 5-medium creative studio (pure 2.5D Storyboard Stage + on-demand headless Blender `2.5D` engine `storyboard.render_25d_blender`: 3-axis `XYZ` Red/Green/Blue rings & `-68°..+68°` pitch, `80/80` Blender EEVEE Modular Woman poses × `4` ethnicities × `8` angles + `outfit_poses` + 3D `head_anchors` + instant ~2.6s custom combo WebP cache, continuous `ImageData` warp, dynamic `ui_sig` cache-busting, OpenPose, LUSTIFY!/RealVis/Flux/NoobAI-XL, Wan2.2, ACE-Step, NLE, Kokoro, Godot/HTML5, RunPod bridge) |
 | **Grimnir** | `/Users/Main/projects/Advanced Vibe Coding/grimnir` | `f8d3eca` (`v1.3.1`) | Asset indexer, duplicate/broken-file audit, Extreme SSD folder/cover hygiene, TrashGuard |
 | **Huginn + Munnin** | `/Users/Main/projects/Advanced Vibe Coding/huginn-munnin` | `d52991f` | Spec-first governance (`huginn_amend`, 6-layer `munnin_verify`, `huginn_bless`, `.spec/`) |
@@ -144,6 +144,8 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2026-12-28` (`eve v1.199.10` — Natural Image Update Follow-Up Grounding, Bracket Pseudo-Tool Strip & Memory Hygiene):** Fixed `qwen2.5:7b` inventing ungrounded `"image updates are rolling smoothly"` offers and printing raw `[eve_eitri_openrouter_image(...)]` text on `"yes"` confirmations: moved & expanded `is_status_or_diagnostic_followup` + `verify_diagnostic_followup_reply` inside `slices/provider_router/ops_followthrough.py` (re-exported in `media_prompt.py` <=800L) to catch `"how are the images doing"`, `"give me an update"`, and confirmations following unverified progress offers (`history`-aware across `routing_guide.py`, `local_router.py`, `tool_guard.py`, `insight_distiller.py`, and `__init__.py`); stripped/blocked `[eve_...(...)]` bracket syntax across `tool_guard.py`, `loop_recovery.py`, and `sse_stream.py`; and purged Dispatch `profile.md` `OMAIRA`/`blah blah` noise + 7 duplicate face-swap clones (`371 passed` pytest, `855` SEIDR checks, tooltip gate green, Munnin `100.0` `run_20261228_093851_336`, blessed `v1.199.10`, synced live to Dispatch `:8787`).
 
 - **`2026-12-28` (`eitri v2.120.24–v2.120.25` — Restored 3-Axis Blender XYZ Rings, X Pitch Wheel & `-68°..+68°` Tilt):** Re-enabled the Red **X** vertical camera pitch axis alongside Green **Y** 360° horizontal spin and Blue **Z** diagonal roll across `stage-25d-modal.js` (`setWheelAxis`/`spinAxis` unlocked for `'x'`), `animatronic-stage.js` (`5994` lines), and `blender_on_demand_25d.py` (`pitch_deg` `-68°..+68°`, UI wheel clamp `-65°..+65°`), plus `Reset XYZ` (`2 passed` `tests/test_blender_on_demand_25d_v2122.py`, Munnin `100.0` `run_20261228_093419_824`, Huginn blessed `v2.120.25`).
 
