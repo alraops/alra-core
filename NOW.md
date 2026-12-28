@@ -4,7 +4,7 @@
 
 ## Top 3 Active Priorities
 1. **Shipping & Distribution (`ALRA v5.0`):** Push real public outputs across `MOGGY` (slow-living content), `OYELO` (free audio news), and `PODIO` (women's sports audio-first) instead of unshipped private drafts.
-2. **Production Studio Reliability (`eve v1.199.6` + `eitri v2.120.9` + `RunPod`):** Shipped `eve v1.199.6` (Custom-Local heavy SFW Gemini escalation without local model ID bleed, background session-reconcile cold-`9B` spike elimination, and Dispatch `OLLAMA_CONTEXT_LENGTH=8192`; `366 passed` pytest, `855` SEIDR, synced live to Dispatch `:8787`), on top of `v1.199.5` (Ops/Resource/Process follow-through guard, Dispatch SSH `process_inspector`, RunPod telemetry awareness removing `.blender-mcp` false pause, `eitri v2.120.9` 2.5D playbook parity).
+2. **Production Studio Reliability (`eve v1.199.8` + `eitri v2.120.9` + `RunPod`):** Shipped `eve v1.199.8` (eliminated 30-min Dispatch LaunchAgent Desktop TCC `open()` hangs via `cast_index.py` `~/Documents` fallback + `2.0s` subprocess probe + `_processed_library` relocation on Dispatch, deferred redundant storyboard dossier SSH flushes, added multi-shot WIP progress heartbeats, guarded pasted JS/spec routing, and added automatic post-restart/disconnect `Eve.app` WS/health watchdog `refreshAll()` + `10s` SSH ControlMaster keepalives; `369 passed` pytest, `swift test` green, `855` SEIDR, rebuilt `/Applications/Eve.app` and synced live to Dispatch `:8787`).
 3. **Ecosystem & Session Workflow Hygiene:** Operate on **1 Task = 1 Fresh Chat** anchored on Git-tracked `README_AI_HANDOFF.md` files, keeping WIP clean (finish/merge `Hovering` `v1.147.0` WIP cleanly when resuming `Hovering`).
 
 ## Active Uncommitted / In-Flight WIP Note
