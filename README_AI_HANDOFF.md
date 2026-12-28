@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2026-12-28` (as of `eve v1.201.0` / `eitri v2.121.3` / `grimnir v1.4.0` / `ALRA OS v5.0`)  
+> **Last Updated:** `2026-12-28` (as of `eve v1.202.0` / `eitri v2.121.3` / `grimnir v1.5.0` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -144,6 +144,8 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2026-12-28` (`eve v1.202.0` + `grimnir v1.5.0` — Preemptive Quarantine Aging Vault `_Quarantined` & Live RAM/CPU Resource Management):** Extended `grimnir` with `QuarantineVaultStore` (`30d` default TTL, same-volume `~/Grimnir/_Quarantined` & `/Volumes/<SSD>/_Quarantined`, 1-click Restore & `Primed for Deletion`), `ResourceMonitorService` (`host_statistics64` RAM, `vm.swapusage`, thermal state, top processes, and `ScanThrottleProfile` in `FileScannerEngine` with `autoreleasepool`), `grimnir_resource_report` & `grimnir_vault_status` read-only MCP tools, `QuarantineVaultPanel`, and live RAM/CPU panel in `StorageAnalystView` (`15/15` `GrimnirTests` passing, arm64 binary synced to Dispatch); updated `eve` with `quarantine` & `resource_reclaim` proposal actions (`shared/grimnir_proposals.py`) plus `eve_grimnir_resource_report` & `eve_grimnir_vault_status` (`378` pytest, `856` SEIDR checks, Munnin `100.0` blessed `v1.202.0`, synced live to Dispatch `:8787`).
 
 - **`2026-12-28` (`eve v1.201.0` + `grimnir v1.4.0` — Pull-Only Read-Only Grimnir Connection Across Main & Dispatch):** Implemented kernel-sealed read-only Grimnir sensing on Main (`~/.local/bin/grimnir-sensor-ro` inside `sandbox-exec` `(deny file-write*) (deny network*)` + forced-command SSH key `~/.ssh/id_eve_grimnir_ro` on Dispatch) paired with `grimnir mcp --read-only --no-cache-write` (`IndexCacheStore`/`GrimnirVaultStore` zero-write support), `SafeMoveService` + `grimnir move` CLI with SHA-256/size/mtime preconditions, and `EveProposalsSlice` (`Grimnir.app`) pulling Eve's proposals from Dispatch (`GET /api/grimnir/proposals`, `POST .../resolve`) via `shared/grimnir_proposals.py` + `slices/remote_gateway/grimnir_routes.py` + dual-host `slices/grimnir_bridge/__init__.py` (`host="main"|"dispatch"|"both"`, cross-host SHA-256 dedup, `category` image scanning, and ALRA v5.0 legacy-to-mother venture inheritance; `grimnir` `14/14` Swift tests + `8`-slice QA green, `eve` `377` pytest + `856` SEIDR checks + Munnin `100.0` blessed `v1.201.0`, synced live to Dispatch `:8787`).
 
