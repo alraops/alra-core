@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2026-12-28` (as of `eve v1.199.9` / `eitri v2.120.23` / `ALRA OS v5.0`)  
+> **Last Updated:** `2026-12-28` (as of `eve v1.199.9` / `eitri v2.120.24` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -37,7 +37,7 @@ Canonical business docs live at `/Users/Main/projects/Advanced Vibe Coding/ALRA-
 | Component | Path | Latest Verified Commit / Version | Role |
 |---|---|---|---|
 | **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.199.6` | Gateway (`:8787`), provider router, COO plans/variance, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
-| **Eitri** | `/Users/Main/projects/Advanced Vibe Coding/eitri` | `v2.120.23` | 5-medium creative studio (pure 2.5D Storyboard Stage + on-demand headless Blender `2.5D` engine `storyboard.render_25d_blender`: `80/80` Blender EEVEE Modular Woman poses × `4` ethnicities × `8` angles + `outfit_poses` + 3D `head_anchors` + instant ~2.6s custom combo WebP cache, continuous `ImageData` warp, dynamic `ui_sig` cache-busting, OpenPose, LUSTIFY!/RealVis/Flux/NoobAI-XL, Wan2.2, ACE-Step, NLE, Kokoro, Godot/HTML5, RunPod bridge) |
+| **Eitri** | `/Users/Main/projects/Advanced Vibe Coding/eitri` | `v2.120.24` | 5-medium creative studio (pure 2.5D Storyboard Stage + on-demand headless Blender `2.5D` engine `storyboard.render_25d_blender`: 3-axis `XYZ` Red/Green/Blue rings & `-68°..+68°` pitch, `80/80` Blender EEVEE Modular Woman poses × `4` ethnicities × `8` angles + `outfit_poses` + 3D `head_anchors` + instant ~2.6s custom combo WebP cache, continuous `ImageData` warp, dynamic `ui_sig` cache-busting, OpenPose, LUSTIFY!/RealVis/Flux/NoobAI-XL, Wan2.2, ACE-Step, NLE, Kokoro, Godot/HTML5, RunPod bridge) |
 | **Grimnir** | `/Users/Main/projects/Advanced Vibe Coding/grimnir` | `f8d3eca` (`v1.3.1`) | Asset indexer, duplicate/broken-file audit, Extreme SSD folder/cover hygiene, TrashGuard |
 | **Huginn + Munnin** | `/Users/Main/projects/Advanced Vibe Coding/huginn-munnin` | `d52991f` | Spec-first governance (`huginn_amend`, 6-layer `munnin_verify`, `huginn_bless`, `.spec/`) |
 | **Hovering** *(fka Deck by loptr)* | `/Users/Main/projects/Advanced Vibe Coding/Hovering` | `ac92a3b` (`v1.0.7` · `VERSION 1.0.8`) | Mac floating hover/dock/control station (replaces legacy `LOPTR.co/loptr-deck`) |
@@ -144,6 +144,8 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2026-12-28` (`eitri v2.120.24` — Restored 3-Axis Blender XYZ Rings, X Pitch Wheel & `-68°..+68°` Tilt):** Re-enabled the Red **X** vertical camera pitch axis alongside Green **Y** 360° horizontal spin and Blue **Z** diagonal roll across `stage-25d-modal.js`, `animatronic-stage.js` (`5994` lines), and `blender_on_demand_25d.py` (`pitch_deg` `-68°..+68°`, UI wheel clamp `-65°..+65°`), plus `Reset XYZ` (`2 passed` `tests/test_blender_on_demand_25d_v2122.py`, Munnin `100.0` `run_20261228_093111_317`, Huginn blessed `v2.120.24`).
 
 - **`2026-12-28` (`eitri v2.120.22–v2.120.23` — On-Demand Local Headless Blender `2.5D` Engine, Reclined Pose Fix & Outfit/URL Persistence):** Built `supporting_tools/storyboard_stage/blender_on_demand_25d.py` (`storyboard.render_25d_blender`) and wired automatic + manual preset rendering across `slices/storyboard_stage/__init__.py`, `supporting_tools/storyboard_stage/__init__.py`, `stage-25d-extras.js`, `stage-25d-modal.js`, and `animatronic-stage.js` (`5992` lines): renders any deterministic combination of pose, continuous yaw (`0–360°`)/pitch, ethnicity, facial expression, real 3D body morphs (`bust`/`waist`/`hips`), hairstyle (+ color), and outfit (+ tint) through local headless Blender EEVEE (~2.6s first run, `0ms` SHA-256 disk cache hit under `~/.eitri/cache/blender_25d/`) and immediately exits Blender so macOS reclaims `100%` of RAM; prevents standing-torso vertical `ImageData` warp and upright hair overlays from distorting wide reclined poses like `sixty_nine_bottom`; and in `v2.120.23` fixed double-wrapped `/api/media?path=` URLs in `resolveActiveBlenderImg` plus modular `outfit_preset` preservation (`bikini`, dresses) in `normalize_shots` (`tests/test_blender_on_demand_25d_v2122.py` passing, Munnin `100.0` `run_20261228_092343_582`, Huginn blessed `v2.120.23`).
 
