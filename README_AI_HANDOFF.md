@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2026-12-28` (as of `eve v1.200.0` / `eitri v2.120.27` / `ALRA OS v5.0`)  
+> **Last Updated:** `2026-12-28` (as of `eve v1.201.0` / `eitri v2.121.3` / `grimnir v1.4.0` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -144,6 +144,8 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2026-12-28` (`eve v1.201.0` + `grimnir v1.4.0` — Pull-Only Read-Only Grimnir Connection Across Main & Dispatch):** Implemented kernel-sealed read-only Grimnir sensing on Main (`~/.local/bin/grimnir-sensor-ro` inside `sandbox-exec` `(deny file-write*) (deny network*)` + forced-command SSH key `~/.ssh/id_eve_grimnir_ro` on Dispatch) paired with `grimnir mcp --read-only --no-cache-write` (`IndexCacheStore`/`GrimnirVaultStore` zero-write support), `SafeMoveService` + `grimnir move` CLI with SHA-256/size/mtime preconditions, and `EveProposalsSlice` (`Grimnir.app`) pulling Eve's proposals from Dispatch (`GET /api/grimnir/proposals`, `POST .../resolve`) via `shared/grimnir_proposals.py` + `slices/remote_gateway/grimnir_routes.py` + dual-host `slices/grimnir_bridge/__init__.py` (`host="main"|"dispatch"|"both"`, cross-host SHA-256 dedup, `category` image scanning, and ALRA v5.0 legacy-to-mother venture inheritance; `grimnir` `14/14` Swift tests + `8`-slice QA green, `eve` `377` pytest + `856` SEIDR checks + Munnin `100.0` blessed `v1.201.0`, synced live to Dispatch `:8787`).
 
 - **`2026-12-28` (`eitri v2.121.3` — Bidirectional 2D Stage ↔ `🧊 3D Studio` Camera Angle Lock):** Unified all 8 turnaround yaw/pitch definitions (`ANGLE_TO_YAW`, `pitch=6°`) across `puppet-3d-mannequin.js` (`4537` lines), `slice.js` (`5956` lines), and `animatronic-stage.js` (`5937` lines); added `resolveStampCamYaw` / `resolveStampCamPitch` / `yawToAngleKey` across `rebuildScene`, `selectActor`, `setScale`, HUD readouts, `getLive2dSpriteKey`, and `syncStamp2dFrom3d`; synced `cam_3d_yaw`/`cam_3d_pitch` from Cast Inspector (`sbUpdatePuppetField`), Gyro `rot_y_deg`, `sbReset3dXyz`, and spawn (`sbSpawnSceneBase`/`sbSpawnCastActor`); wired toolbar `sbOpen3DMannequin()` to target `sbSelectedStampId`; and synced `st.angle` + `st.rot_y_deg` on `captureToShot` (`Munnin 100.0` `run_20261228_183936_890`, Huginn blessed `v2.121.3`, Chrome `:8820` verified across `Back`/`Side`/`Front`).
 
