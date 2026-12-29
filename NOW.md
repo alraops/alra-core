@@ -4,7 +4,7 @@
 
 ## Top 3 Active Priorities
 1. **Shipping & Distribution (`ALRA v5.0`):** Push real public outputs across `MOGGY` (slow-living content), `OYELO` (free audio news), and `PODIO` (women's sports audio-first) instead of unshipped private drafts.
-2. **Production Studio Reliability (`eve v1.202.7` + `eitri v2.123.6` + `RunPod`):** Shipped `eitri v2.123.6` (20 distinct full-face archetypes baking community `nose01` targets + built-in eye/nose/jaw/brow morphs + rigid per-side eyeball socket tracking across all 17 core GLBs) on top of `v2.123.3–v2.123.5` (Red X gizmo unblock, auto-shoes, Zoom, 1-click rotation) and `v2.123.2` (23-studio `vault-relay`), paired with `eve v1.202.7` and `grimnir v1.5.9`.
+2. **Production Studio Reliability (`eve v1.202.7` + `eitri v2.123.7` + `RunPod`):** Shipped `eitri v2.123.7` (8-angle pure-2D rotational pack `Black Woman — Casual 360 (2D)` + interactive 2D Rotation Wheel on Floating Pill & Cast panel + `+ 2D 360°` Library shortcut, placed live on Shot #1) on top of `v2.123.6` (20 distinct full-face archetypes + community `nose01` targets across 17 GLBs) and `v2.123.3–v2.123.5`, paired with `eve v1.202.7` and `grimnir v1.5.9`.
 3. **Ecosystem & Session Workflow Hygiene:** Operate on **1 Task = 1 Fresh Chat** anchored on Git-tracked `README_AI_HANDOFF.md` files, keeping WIP clean (finish/merge `Hovering` `v1.147.0` WIP cleanly when resuming `Hovering`).
 
 ## Active Uncommitted / In-Flight WIP Note
