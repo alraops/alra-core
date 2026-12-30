@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2026-12-30` (as of `eve v1.209.2` / `eitri v2.123.7` / `grimnir v1.6.0` / `ALRA OS v5.0`)  
+> **Last Updated:** `2026-12-30` (as of `eve v1.210.0` / `eitri v2.123.7` / `grimnir v1.6.0` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -36,7 +36,7 @@ Canonical business docs live at `/Users/Main/projects/Advanced Vibe Coding/ALRA-
 ### Core Repositories (`/Users/Main/projects/Advanced Vibe Coding/`)
 | Component | Path | Latest Verified Commit / Version | Role |
 |---|---|---|---|
-| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.209.2` | Gateway (`:8787`), provider router (23-studio Eitri knowledge + Dispatch->Main `:8815` relay), Push-to-Talk `.wav` radio mic + real-time visible Whisper transcript + Voice/Text toggle, feature telemetry, COO plans/variance, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
+| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.210.0` | Gateway (`:8787`), provider router (23-studio Eitri knowledge + Dispatch->Main `:8815` relay), Push-to-Talk `.wav` + `whisper-large-v3-turbo-q5_0` + `Voice Reply` switch, feature telemetry, COO plans/variance, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
 | **Eitri** | `/Users/Main/projects/Advanced Vibe Coding/eitri` | `v2.123.2` | 23 connected creative & content-pipeline studios (`01..23`: Score, Soundscapes, Layer Studio `.cmproj`/Markov compiler, Video, Storyboard 3D/2.5D, Voice, Speech, Format Translator, Writing, Press, Games, iOS, Social, Assets, Release Kit, Cutout, Code, Newsletter, Web, App, Distribution, Localization, Intelligence) with 1–12 simultaneous docked panes + Vault Relay closed-loop workflow |
 | **Grimnir** | `/Users/Main/projects/Advanced Vibe Coding/grimnir` | `1ab84d1` (`v1.6.0`) | Asset indexer, duplicate/broken-file & orphaned-app leftover audit, SSD hygiene, TrashGuard |
 | **Huginn + Munnin** | `/Users/Main/projects/Advanced Vibe Coding/huginn-munnin` | `d52991f` | Spec-first governance (`huginn_amend`, 6-layer `munnin_verify`, `huginn_bless`, `.spec/`) |
@@ -144,6 +144,8 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2026-12-30` (`eve v1.210.0` — `ggml-large-v3-turbo-q5_0` Spanish Whisper Upgrade + Explicit `Voice Reply` Toggle Switch):** Replaced & deleted Dispatch's `ggml-base.bin` (`141 MB`) with `ggml-large-v3-turbo-q5_0.bin` (`574 MB`, `903 MB` peak RAM, `0 MB` idle), prioritized Whisper v3 Turbo + dropped the all-English `--prompt` in `shared/audio_comprehension.py`, and replaced the small composer `Voice` pill with an unmistakable `.toggleStyle(.switch)` **`Voice Reply` / `Text Reply`** switch beside the Push-to-Talk mic (`ComposerVoiceBarView.swift` / `EveIOSChatComponents.swift`). Audited Main + Dispatch + Extreme SSD AI usage.
 
 - **`2026-12-30` (`eve v1.209.2` — Remove Redundant Inline `Kokoro` Message Button):** Removed the duplicate inline `Kokoro` button under assistant messages in `ChatComposerViews.swift`, keeping `Speak` (`speakPreferred`, Kokoro-first with automatic fallback) and right-click context menu engine options.
 
