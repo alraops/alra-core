@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2026-12-30` (as of `eve v1.207.0` / `eitri v2.123.7` / `grimnir v1.6.0` / `ALRA OS v5.0`)  
+> **Last Updated:** `2026-12-30` (as of `eve v1.208.0` / `eitri v2.123.7` / `grimnir v1.6.0` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -36,7 +36,7 @@ Canonical business docs live at `/Users/Main/projects/Advanced Vibe Coding/ALRA-
 ### Core Repositories (`/Users/Main/projects/Advanced Vibe Coding/`)
 | Component | Path | Latest Verified Commit / Version | Role |
 |---|---|---|---|
-| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.207.0` | Gateway (`:8787`), provider router (23-studio Eitri knowledge + Dispatch->Main `:8815` relay), on-demand `∞` voice loop & feature telemetry, COO plans/variance, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
+| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.208.0` | Gateway (`:8787`), provider router (23-studio Eitri knowledge + Dispatch->Main `:8815` relay), on-demand `∞` voice loop & feature telemetry, COO plans/variance, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
 | **Eitri** | `/Users/Main/projects/Advanced Vibe Coding/eitri` | `v2.123.2` | 23 connected creative & content-pipeline studios (`01..23`: Score, Soundscapes, Layer Studio `.cmproj`/Markov compiler, Video, Storyboard 3D/2.5D, Voice, Speech, Format Translator, Writing, Press, Games, iOS, Social, Assets, Release Kit, Cutout, Code, Newsletter, Web, App, Distribution, Localization, Intelligence) with 1–12 simultaneous docked panes + Vault Relay closed-loop workflow |
 | **Grimnir** | `/Users/Main/projects/Advanced Vibe Coding/grimnir` | `1ab84d1` (`v1.6.0`) | Asset indexer, duplicate/broken-file & orphaned-app leftover audit, SSD hygiene, TrashGuard |
 | **Huginn + Munnin** | `/Users/Main/projects/Advanced Vibe Coding/huginn-munnin` | `d52991f` | Spec-first governance (`huginn_amend`, 6-layer `munnin_verify`, `huginn_bless`, `.spec/`) |
@@ -62,7 +62,7 @@ All reusable apps/tools live directly inside `/Users/Main/projects/Advanced Vibe
 
 ### Dual-Host + Cloud Compute Setup
 1. **`Dispatch` (16 GB Mac mini at `dispatch@100.112.181.103:8787`):**
-   - Runs always-on `eve-gateway` (`v1.207.0`), iOS PWA/WebSocket remote bridge, Kokoro TTS (`bf_emma` EN / `ef_emma` ES), Whisper CLI STT, and always-on small Ollama models: `qwen2.5:7b` (SFW) and `goonsai/josiefied-qwen2.5-7b-abliterated-v2:latest` (NSFW / zero `<think>` delay; `huihui_ai/qwen3.5-abliterated:9b`, `qwen2.5:3b`, and `qwen2.5vl:3b` retired/removed).
+   - Runs always-on `eve-gateway` (`v1.208.0`), iOS PWA/WebSocket remote bridge, Kokoro TTS (`bf_emma` EN / `ef_emma` ES), Whisper CLI STT, and always-on small Ollama models: `qwen2.5:7b` (SFW) and `goonsai/josiefied-qwen2.5-7b-abliterated-v2:latest` (NSFW / zero `<think>` delay; `huihui_ai/qwen3.5-abliterated:9b`, `qwen2.5:3b`, and `qwen2.5vl:3b` retired/removed).
 2. **`Main` (36 GB M4 Max Mac Studio + `/Volumes/Extreme SSD/`):**
    - Hosts `/Applications/Eve.app`, Xcode / iOS builds, and **idle-only** heavy compute offload (`HIDIdleTime >= 300s`, 1-job lock): Ollama `qwen2.5-coder:14b` (`huihui_ai/qwen3-abliterated:32b` & `qwen3-vl-abliterated:8b` retired -> RunPod `6i03vh1py5c4rv` & `x6nl4mevv3tet4`), plus local FLUX/SDXL/Wan2.2 5B/ACE-Step 1.5/DeepFilterNet3/Real-ESRGAN/RIFE/Depth Anything V2.
 3. **`RunPod` (Serverless Flex GPU, `workersMin = 0` = `$0/hr` idle, `$15.00` cap):**
@@ -144,6 +144,8 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2026-12-30` (`eve v1.208.0` — Byte-Invariant `[RESOURCES]` Split in `routing_guide.py`):** Separated `[RESOURCES]` with `\n\n` in `prepare_turn_resource_telemetry` so live RAM percentages never leak into `messages[0]` `static_sys`.
 
 - **`2026-12-30` (`eve v1.207.0` — Casual Voice Keeps `talk` Role & Drops ~1K Tool Tokens):** Fixed `classify_local_route` (`local_router.py`) so casual `inbound_is_voice` turns stay on `route_role="talk"` (`qwen2.5:7b`) instead of `orchestration`, omitting unused tool schemas on conversational turns cleanly.
 
