@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Static and optional live contract verifier for the 6-app Yggdrasil ecosystem.
+
+Checks that Seidr, Grimnir, eitri, Eve, Hovering Lab, and Bifrost stay synchronized
+on ports, endpoints, ATS policy, icon/tray resources, and protected app allowlists,
+while keeping published Hovering (:8793) strictly isolated.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path("/Users/Main/projects/Advanced Vibe Coding")
+_NO_PROXY = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+EXPECTED = {
+    "eve": "http://100.112.181.103:8787",
+    "eitri": "http://127.0.0.1:8815",
+    "bifrost": "http://127.0.0.1:8794",
+    "hovering_lab": "http://127.0.0.1:8796",
+}
+
+
+def read_text(path: Path) -> str:
+    if not path.is_file():
+        return ""
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
+def check_static() -> list[str]:
+    failures: list[str] = []
+
+    # 1. All 6 member repos exist
+    for folder in ("seidr", "grimnir", "eitri", "eve", "Hovering-Lab", "Bifrost"):
+        if not (ROOT / folder).is_dir():
+            failures.append(f"Missing Yggdrasil repo directory: {ROOT / folder}")
+
+    # 2. Seidr app registry uses 8796 for hovering_lab and 8794 for bifrost
+    seidr_notif = read_text(ROOT / "seidr/Sources/VerifierEcosystem/EcosystemNotifier.swift")
+    if 'id: "hovering_lab"' not in seidr_notif or ":8796" not in seidr_notif:
+        failures.append("seidr EcosystemNotifier.swift missing hovering_lab :8796 mapping")
+    if 'id: "hovering_lab", name: "Hovering Lab"' in seidr_notif and 'endpoint: "http://127.0.0.1:8794"' in seidr_notif.split('id: "hovering_lab"')[1].splitlines()[0]:
+        failures.append("seidr EcosystemNotifier.swift still maps hovering_lab to :8794 (must be :8796)")
+    if 'id: "bifrost"' not in seidr_notif or ":8794" not in seidr_notif:
+        failures.append("seidr EcosystemNotifier.swift missing bifrost :8794 mapping")
+
+    # 3. Eve separates bifrost (:8794), hovering_lab (:8796), and published hovering (:8793)
+    eve_eco = read_text(ROOT / "eve/slices/remote_gateway/ecosystem_routes.py")
+    for needle in ('"bifrost":', '"hovering_lab":', "127.0.0.1:8796", "127.0.0.1:8815"):
+        if needle not in eve_eco:
+            failures.append(f"eve ecosystem_routes.py missing {needle}")
+    eve_hb = read_text(ROOT / "eve/slices/hovering_bridge/__init__.py")
+    if "8796" not in eve_hb or "8793" not in eve_hb:
+        failures.append("eve hovering_bridge/__init__.py missing 8796 vs 8793 separation")
+
+    # 4. eitri separates bifrost (:8794) and hovering_lab (:8796)
+    eitri_eco = read_text(ROOT / "eitri/shared/ecosystem_bridge.py")
+    for needle in ('"bifrost":', '"hovering_lab":', "127.0.0.1:8796", "127.0.0.1:8815"):
+        if needle not in eitri_eco:
+            failures.append(f"eitri ecosystem_bridge.py missing {needle}")
+
+    # 5. Grimnir probes :8794 & :8796 and protects hovering-lab + bifrost
+    grim_eco = read_text(ROOT / "grimnir/Sources/GrimnirCoreKit/EcosystemBridge.swift")
+    for needle in ("127.0.0.1:8794", "127.0.0.1:8796", "127.0.0.1:8815"):
+        if needle not in grim_eco:
+            failures.append(f"grimnir EcosystemBridge.swift missing {needle}")
+    grim_uninst = read_text(ROOT / "grimnir/Sources/GrimnirCoreKit/AppUninstallerService.swift")
+    if "hovering-lab" not in grim_uninst or "co.hovering.lab" not in grim_uninst:
+        failures.append("grimnir AppUninstallerService.swift missing hovering-lab orphan protection")
+
+    # 6. Hovering Lab ATS allows Tailscale IP HTTP + targets :8796
+    lab_build = read_text(ROOT / "Hovering-Lab/scripts/build_app.sh")
+    if "NSAllowsLocalNetworking" in lab_build:
+        failures.append("Hovering-Lab build_app.sh must NOT set NSAllowsLocalNetworking (breaks Tailscale 100.x Eve HTTP)")
+
+    # 7. Bifrost icons + menu bar tray + ATS
+    bf_main = read_text(ROOT / "Bifrost/Sources/BifrostApp/BifrostAppMain.swift")
+    for needle in ("NSStatusBar.system.statusItem", "applicationIconImage", "8794"):
+        if needle not in bf_main:
+            failures.append(f"BifrostAppMain.swift missing {needle}")
+    for asset in ("Bifrost.icns", "BifrostTray.png", "BifrostTray@2x.png"):
+        if not (ROOT / "Bifrost/Resources" / asset).is_file():
+            failures.append(f"Bifrost missing icon asset Resources/{asset}")
+
+    return failures
+
+
+def check_live() -> dict[str, dict]:
+    results: dict[str, dict] = {}
+    targets = {
+        "eve": "http://100.112.181.103:8787/health",
+        "eitri": "http://127.0.0.1:8815/api/ecosystem/health",
+        "hovering_lab": "http://127.0.0.1:8796/health",
+        "bifrost": "http://127.0.0.1:8794/health",
+    }
+    for name, url in targets.items():
+        try:
+            with _NO_PROXY.open(urllib.request.Request(url), timeout=3.0) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            results[name] = {"ok": bool(data.get("ok", True)), "url": url}
+        except Exception as exc:
+            results[name] = {"ok": False, "url": url, "error": str(exc)}
+    return results
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify Yggdrasil 6-app contract alignment.")
+    parser.add_argument("--live", action="store_true", help="Also probe live HTTP endpoints")
+    args = parser.parse_args()
+
+    failures = check_static()
+    payload: dict = {"ok": len(failures) == 0, "static_failures": failures}
+    if args.live:
+        live = check_live()
+        payload["live"] = live
+        if any(not v["ok"] for v in live.values()):
+            payload["ok"] = False
+
+    print(json.dumps(payload, indent=2))
+    return 0 if payload["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
