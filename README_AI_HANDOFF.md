@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2026-12-30` (as of `eve v1.214.0` / `eitri v2.123.7` / `grimnir v1.6.0` / `ALRA OS v5.0`)  
+> **Last Updated:** `2026-12-30` (as of `eve v1.215.0` / `eitri v2.123.7` / `grimnir v1.6.0` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -144,6 +144,8 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2026-12-30` (`Mimir` + `eve v1.215.0` — Cross-Origin Iframe & File Upload Handoff to Playwright CDP):** Bridged the final WebKit SOP limits cleanly without modifying Main's `Bifrost`: `Mimir` (`MimirScripts.swift`, `MimirSessionPool.swift`) now detects `cross_origin_iframes` and `upload` (`file_path`) requests, exports session cookies (`handoff_cookies_path`), and signals `requires_chromium_fallback` to `eve`; `eve` (`slices/web_browser/playwright_fallback.py`, blessed `v1.215.0`) imports Mimir's cookies + URL into Chromium, pierces cross-origin `page.frames`, handles `<input type="file">` with sensitive-directory upload guards, and exposes `hover`/`select`/`wait_selector`/`full_page`/`page.pdf`/`network_json[]`. Verified via `7/7` pytest on Main & Dispatch, Munnin `100.0`, live `mimir_webkit` + `playwright_cdp` runs, and Eve `/api/chat` self-tests on Dispatch.
 
 - **`2026-12-30` (`Mimir v2` + `eve v1.214.0` — Playwright-Parity Action & Monitor Expansion Built & Deployed to Dispatch):** Upgraded `Mimir` (`Sources/BifrostCoreKit/MimirScripts.swift`, `Sources/Mimir/MimirSessionPool.swift`, `MimirVisionOCR.swift`) and `eve` (`slices/web_browser/mimir_client.py`, `__init__.py` blessed `v1.214.0`) with CSS/`text=` smart pointer `click`, `hover`, `wait_selector` polling, `WKUIDelegate` popup follow, `WKDownloadDelegate` + Apple `PDFKit` `.pdf` reading, `createPDF` `export_pdf`, `full_page` PNG capture, `export_cookies`/`import_cookies` (`WKHTTPCookieStore`), XHR/`fetch` `network_json[]` + `console_errors[]` hooks, and SHA-256 `changed`/`new_lines[]` incremental diff tracking for recurring monitors (e.g., 5-min NYT -> file); rebuilt and verified live on Main & Dispatch (`536` SEIDR checks `0` errors, `BifrostTests` green, `eve` `6/6` pytest, Munnin `100.0`).
 
