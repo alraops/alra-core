@@ -1,6 +1,6 @@
 # YGGDRASIL_ECOSYSTEM_CONTRACT — 6-App Compatibility & Synchronized Update Governance
 
-> **Effective:** `2026-12-30` · **Canonical Status:** Binding across the **Yggdrasil** ecosystem.
+> **Effective:** `2026-12-30` (synced `2026-12-31` for `Bifrost v2.3.1` + `Eve v1.216.1` / `EveIOSApp 1.216.1`) · **Canonical Status:** Binding across the **Yggdrasil** ecosystem.
 > **Applies to:** `Seidr`, `Grimnir`, `eitri`, `Eve`, `Hovering Lab`, and `Bifrost`.
 > **Explicitly Excluded:** **Published `Hovering.app`** (`127.0.0.1:8793`, repo `/Users/Main/projects/Advanced Vibe Coding/Hovering`). Published `Hovering` is shipped customer software and MUST remain untouched by Yggdrasil changes (any optional bridge with it lives strictly inside external add-ons such as `~/.hovering/addons/`).
 
@@ -15,7 +15,7 @@
 | 3 | **eitri** | 23-Studio deterministic media & dev production engine (lowercase `"eitri"` canonical string) | `/Users/Main/projects/Advanced Vibe Coding/eitri` | `/Applications/eitri.app` | `http://127.0.0.1:8815` (`8816..8838` slices) | Localhost studio API |
 | 4 | **Eve** | Central AI orchestrator, Event Bus, Dispatch relay & Tailscale MCP | `/Users/Main/projects/Advanced Vibe Coding/eve` | `/Applications/Eve.app`, Dispatch `100.112.181.103:8787` | `http://100.112.181.103:8787` (bridge `:8795`) | `~/.eve/remote_gateway_token` (`X-Eve-Token`) |
 | 5 | **Hovering Lab** | Internal workspace hub (`Yggdrasil` Hub + `Keys & Macros` / optional `Hardware Deck` 36+6+6) | `/Users/Main/projects/Advanced Vibe Coding/Hovering-Lab` | `/Applications/Hovering Lab.app`, `co.hovering.lab` | `http://127.0.0.1:8796`, `hoveringlab://` | `~/.hovering-lab/loopback_token`, `~/.eve/hovering_lab_bridge.json` |
-| 6 | **Bifrost** | Standalone lightweight Swift 6 browser (`Qwen ($0)`/`Gemini`, `→ eitri`, hibernating tabs) | `/Users/Main/projects/Advanced Vibe Coding/Bifrost` | `/Applications/Bifrost.app`, `co.alra.bifrost` | `http://127.0.0.1:8794`, `bifrost://` | `~/.bifrost/loopback_token`, `~/.eve/browser_bridge.json` |
+| 6 | **Bifrost** | Standalone lightweight Swift 6 browser (`v2.3.1`: AI Protocol v2, uploads/downloads -> Grimnir `download.finished`, 28d Google/Apple SSO, continuous voice + Draft Pad, website-first autocomplete, `→ eitri`, hibernating tabs) | `/Users/Main/projects/Advanced Vibe Coding/Bifrost` | `/Applications/Bifrost.app`, `co.alra.bifrost` | `http://127.0.0.1:8794`, `bifrost://` | `~/.bifrost/loopback_token`, `~/.eve/browser_bridge.json` |
 | 6b *(Sub-service)* | **Mimir** | Eve-owned Dispatch headless WebKit scraper/automation daemon (`origin/mimir`, no GUI/Main install) | Dispatch (`origin/mimir`) | `~/.eve/bin/Mimir` (`co.alra.mimir` LaunchAgent on Dispatch) | Dispatch loopback `127.0.0.1:8797` (proxied via Eve `:8787`) | `~/.eve/mimir_token`, `~/.eve/mimir.json` |
 
 > **Isolation Rule for Published `Hovering`:**
