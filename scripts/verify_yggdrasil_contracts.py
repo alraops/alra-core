@@ -50,27 +50,28 @@ def check_static() -> list[str]:
 
     # 3. Eve separates bifrost (:8794), hovering_lab (:8796), and published hovering (:8793)
     eve_eco = read_text(ROOT / "eve/slices/remote_gateway/ecosystem_routes.py")
-    for needle in ('"bifrost":', '"hovering_lab":', "127.0.0.1:8796", "127.0.0.1:8815"):
+    for needle in ('"bifrost":', '"hovering_lab":', '"mimir":', "127.0.0.1:8796", "127.0.0.1:8815", "127.0.0.1:8797"):
         if needle not in eve_eco:
             failures.append(f"eve ecosystem_routes.py missing {needle}")
     eve_hb = read_text(ROOT / "eve/slices/hovering_bridge/__init__.py")
     if "8796" not in eve_hb or "8793" not in eve_hb:
         failures.append("eve hovering_bridge/__init__.py missing 8796 vs 8793 separation")
 
-    # 4. eitri separates bifrost (:8794) and hovering_lab (:8796)
+    # 4. eitri separates bifrost (:8794) and hovering_lab (:8796) and surfaces mimir
     eitri_eco = read_text(ROOT / "eitri/shared/ecosystem_bridge.py")
-    for needle in ('"bifrost":', '"hovering_lab":', "127.0.0.1:8796", "127.0.0.1:8815"):
+    for needle in ('"bifrost":', '"hovering_lab":', '"mimir":', "127.0.0.1:8796", "127.0.0.1:8815"):
         if needle not in eitri_eco:
             failures.append(f"eitri ecosystem_bridge.py missing {needle}")
 
-    # 5. Grimnir probes :8794 & :8796 and protects hovering-lab + bifrost
+    # 5. Grimnir probes :8794 & :8796 + mimir and protects hovering-lab + bifrost + mimir
     grim_eco = read_text(ROOT / "grimnir/Sources/GrimnirCoreKit/EcosystemBridge.swift")
-    for needle in ("127.0.0.1:8794", "127.0.0.1:8796", "127.0.0.1:8815"):
+    for needle in ("127.0.0.1:8794", "127.0.0.1:8796", "127.0.0.1:8815", '"mimir"'):
         if needle not in grim_eco:
             failures.append(f"grimnir EcosystemBridge.swift missing {needle}")
     grim_uninst = read_text(ROOT / "grimnir/Sources/GrimnirCoreKit/AppUninstallerService.swift")
-    if "hovering-lab" not in grim_uninst or "co.hovering.lab" not in grim_uninst:
-        failures.append("grimnir AppUninstallerService.swift missing hovering-lab orphan protection")
+    for prot in ("hovering-lab", "co.hovering.lab", "bifrost", "co.alra.bifrost", "mimir", "co.alra.mimir"):
+        if prot not in grim_uninst:
+            failures.append(f"grimnir AppUninstallerService.swift missing {prot} orphan protection")
 
     # 6. Hovering Lab ATS allows Tailscale IP HTTP + targets :8796
     lab_build = read_text(ROOT / "Hovering-Lab/scripts/build_app.sh")
@@ -104,6 +105,17 @@ def check_live() -> dict[str, dict]:
             results[name] = {"ok": bool(data.get("ok", True)), "url": url}
         except Exception as exc:
             results[name] = {"ok": False, "url": url, "error": str(exc)}
+    tok_p = Path.home() / ".eve" / "remote_gateway_token"
+    if tok_p.is_file():
+        try:
+            tok = tok_p.read_text(encoding="utf-8").strip()
+            req = urllib.request.Request("http://100.112.181.103:8787/api/ecosystem/status", headers={"Authorization": f"Bearer {tok}"})
+            with _NO_PROXY.open(req, timeout=3.0) as resp:
+                eco = json.loads(resp.read().decode("utf-8"))
+            mimir_st = ((eco.get("apps") or {}).get("mimir") or {})
+            results["mimir_via_eve"] = {"ok": bool(mimir_st.get("ok")), "host": mimir_st.get("host", "dispatch"), "url": mimir_st.get("url", "http://127.0.0.1:8797")}
+        except Exception as exc:
+            results["mimir_via_eve"] = {"ok": False, "error": str(exc)}
     return results
 
 

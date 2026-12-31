@@ -16,6 +16,7 @@
 | 4 | **Eve** | Central AI orchestrator, Event Bus, Dispatch relay & Tailscale MCP | `/Users/Main/projects/Advanced Vibe Coding/eve` | `/Applications/Eve.app`, Dispatch `100.112.181.103:8787` | `http://100.112.181.103:8787` (bridge `:8795`) | `~/.eve/remote_gateway_token` (`X-Eve-Token`) |
 | 5 | **Hovering Lab** | Internal workspace hub (`Yggdrasil` Hub + `Keys & Macros` / optional `Hardware Deck` 36+6+6) | `/Users/Main/projects/Advanced Vibe Coding/Hovering-Lab` | `/Applications/Hovering Lab.app`, `co.hovering.lab` | `http://127.0.0.1:8796`, `hoveringlab://` | `~/.hovering-lab/loopback_token`, `~/.eve/hovering_lab_bridge.json` |
 | 6 | **Bifrost** | Standalone lightweight Swift 6 browser (`Qwen ($0)`/`Gemini`, `→ eitri`, hibernating tabs) | `/Users/Main/projects/Advanced Vibe Coding/Bifrost` | `/Applications/Bifrost.app`, `co.alra.bifrost` | `http://127.0.0.1:8794`, `bifrost://` | `~/.bifrost/loopback_token`, `~/.eve/browser_bridge.json` |
+| 6b *(Sub-service)* | **Mimir** | Eve-owned Dispatch headless WebKit scraper/automation daemon (`origin/mimir`, no GUI/Main install) | Dispatch (`origin/mimir`) | `~/.eve/bin/Mimir` (`co.alra.mimir` LaunchAgent on Dispatch) | Dispatch loopback `127.0.0.1:8797` (proxied via Eve `:8787`) | `~/.eve/mimir_token`, `~/.eve/mimir.json` |
 
 > **Isolation Rule for Published `Hovering`:**
 > Published `Hovering` (`/Applications/Hovering.app`, bundle `co.bridgedeck.hovering`, port `:8793`, `~/.hovering/loopback_token`) is **NOT** a member of Yggdrasil. Neither `Hovering Lab` (`:8796`) nor `Bifrost` (`:8794`) may share its port, bundle ID, token path, or repo changes.
@@ -32,7 +33,8 @@
    - Loopback bridges (`:8794`, `:8796`, `:8815`) reject browsers via `Host` allowlist (`127.0.0.1` / `localhost`), reject non-empty `Origin:` headers (`403`), and require `0600` bearer/custom header tokens on mutating endpoints.
    - Native Swift/Python loopback & Tailscale clients MUST bypass macOS system proxies (`URLSessionConfiguration.ephemeral` with empty proxy dict / `urllib.request.ProxyHandler({})`).
    - Apps talking from Main to Dispatch Eve (`http://100.112.181.103:8787`) MUST NOT include `NSAllowsLocalNetworking` alongside `NSAllowsArbitraryLoads=true` (macOS suppresses non-local LAN HTTP when `NSAllowsLocalNetworking` is present).
-4. **Protected Orphan Exclusion:** `Grimnir` (`AppUninstallerService.swift` & `GrimnirModels.swift`) MUST always protect both `"hovering"` and `"hovering-lab"` / `"hovering lab"` / `"co.hovering.lab"` (and `"bifrost"` / `"co.alra.bifrost"`).
+4. **Protected Orphan Exclusion:** `Grimnir` (`AppUninstallerService.swift` & `GrimnirModels.swift`) MUST always protect both `"hovering"` and `"hovering-lab"` / `"hovering lab"` / `"co.hovering.lab"`, `"bifrost"` / `"co.alra.bifrost"`, and `"mimir"` / `"co.alra.mimir"`.
+5. **Mimir Dispatch-Only Sub-Service Posture:** `Mimir` runs exclusively headless on Dispatch (`127.0.0.1:8797`, `co.alra.mimir`), surfaces health & telemetry via Eve's `/api/ecosystem/status` (`apps.mimir`), and is NOT installed on Main or given a desktop GUI/tray icon; siblings use it exclusively via Eve `:8787`.
 
 ---
 
