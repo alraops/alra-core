@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2026-12-30` (as of `eve v1.212.0` / `eitri v2.123.7` / `grimnir v1.6.0` / `ALRA OS v5.0`)  
+> **Last Updated:** `2026-12-30` (as of `eve v1.213.0` / `eitri v2.123.7` / `grimnir v1.6.0` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -144,6 +144,8 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2026-12-30` (`Mimir` + `eve v1.213.0` — Renamed `LightDaemon` -> `Mimir` Across Code, Branch, LaunchAgent & Dispatch):** Moved worktree/branch `light-daemon` -> `mimir` (`/Users/Main/projects/Advanced Vibe Coding/mimir/`), renamed Swift target/types/env to `Mimir` (`MimirScripts`, `MimirSessionPool`, `MimirHTTPServer`, `MimirVisionOCR`, `engine: "mimir_webkit"`, `~/.eve/mimir_token`), renamed Eve's client (`slices/web_browser/mimir_client.py` + `v1.213.0` Huginn/Munnin `100.0` blessed), replaced Dispatch's `co.alra.light-daemon` LaunchAgent with `co.alra.mimir` (`/Users/dispatch/.eve/bin/Mimir` on `:8797`), and verified live `eve_web_interact` execution on Dispatch.
 
 - **`2026-12-30` (`LightDaemon` + `eve v1.212.0` — Zero-GUI Headless WebKit Daemon Built, Tested on Main & Deployed to Dispatch):** Built `LightDaemon` on `Bifrost`'s isolated `light-daemon` worktree/branch (`/Users/Main/projects/Advanced Vibe Coding/light-daemon/`, keeping Main's `Bifrost` `main` untouched) as a `.prohibited`-policy Swift `WKWebView` daemon (`:8797`, max `2` concurrent sessions, `45s` idle eviction -> `29.2 MB` idle RSS, `BifrostShieldSlice` C++ ad/tracker Shield, `.nonPersistent()` default, deep Shadow DOM/iframe `elements`, JSON `tables`/`links`/`headings` extraction, and on-demand PNG + Apple Vision OCR). Wired `slices/web_browser/light_daemon_client.py` into `eve` (`v1.212.0` Huginn/Munnin blessed `100.0`, `852` SEIDR checks `0` errors), deployed natively to Dispatch via `co.alra.light-daemon.plist`, and verified live on Dispatch (`6/6` pytest, `775ms` vs `1104ms` Playwright cold extract, `15ms` vs `511ms` warm elements, `8` tables + `40` links on Wikipedia, `612ms` Vision OCR). Also tightened `~/.gemini/GEMINI.md` `# Communication Style`.
 
