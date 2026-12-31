@@ -9,6 +9,7 @@ while keeping published Hovering (:8793) strictly isolated.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import sys
 import urllib.request
@@ -98,24 +99,39 @@ def check_live() -> dict[str, dict]:
         "hovering_lab": "http://127.0.0.1:8796/health",
         "bifrost": "http://127.0.0.1:8794/health",
     }
-    for name, url in targets.items():
+
+    def _probe_target(item: tuple[str, str]) -> tuple[str, dict]:
+        name, url = item
         try:
             with _NO_PROXY.open(urllib.request.Request(url), timeout=3.0) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-            results[name] = {"ok": bool(data.get("ok", True)), "url": url}
+            return name, {"ok": bool(data.get("ok", True)), "url": url}
         except Exception as exc:
-            results[name] = {"ok": False, "url": url, "error": str(exc)}
-    tok_p = Path.home() / ".eve" / "remote_gateway_token"
-    if tok_p.is_file():
+            return name, {"ok": False, "url": url, "error": str(exc)}
+
+    def _probe_mimir() -> tuple[str, dict] | None:
+        tok_p = Path.home() / ".eve" / "remote_gateway_token"
+        if not tok_p.is_file():
+            return None
         try:
             tok = tok_p.read_text(encoding="utf-8").strip()
             req = urllib.request.Request("http://100.112.181.103:8787/api/ecosystem/status", headers={"Authorization": f"Bearer {tok}"})
             with _NO_PROXY.open(req, timeout=3.0) as resp:
                 eco = json.loads(resp.read().decode("utf-8"))
             mimir_st = ((eco.get("apps") or {}).get("mimir") or {})
-            results["mimir_via_eve"] = {"ok": bool(mimir_st.get("ok")), "host": mimir_st.get("host", "dispatch"), "url": mimir_st.get("url", "http://127.0.0.1:8797")}
+            return "mimir_via_eve", {"ok": bool(mimir_st.get("ok")), "host": mimir_st.get("host", "dispatch"), "url": mimir_st.get("url", "http://127.0.0.1:8797")}
         except Exception as exc:
-            results["mimir_via_eve"] = {"ok": False, "error": str(exc)}
+            return "mimir_via_eve", {"ok": False, "error": str(exc)}
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        futs = [pool.submit(_probe_target, item) for item in targets.items()]
+        mimir_fut = pool.submit(_probe_mimir)
+        for fut in futs:
+            name, payload = fut.result()
+            results[name] = payload
+        mimir_res = mimir_fut.result()
+        if mimir_res is not None:
+            results[mimir_res[0]] = mimir_res[1]
     return results
 
 
