@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2026-12-30` (as of `eve v1.210.0` / `eitri v2.123.7` / `grimnir v1.6.0` / `ALRA OS v5.0`)  
+> **Last Updated:** `2026-12-30` (as of `eve v1.211.1` / `eitri v2.123.7` / `grimnir v1.6.0` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -36,7 +36,7 @@ Canonical business docs live at `/Users/Main/projects/Advanced Vibe Coding/ALRA-
 ### Core Repositories (`/Users/Main/projects/Advanced Vibe Coding/`)
 | Component | Path | Latest Verified Commit / Version | Role |
 |---|---|---|---|
-| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.210.0` | Gateway (`:8787`), provider router (23-studio Eitri knowledge + Dispatch->Main `:8815` relay), Push-to-Talk `.wav` + `whisper-large-v3-turbo-q5_0` + `Voice Reply` switch, feature telemetry, COO plans/variance, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
+| **Eve** | `/Users/Main/projects/Advanced Vibe Coding/eve` | `v1.211.1` | Gateway (`:8787`), provider router (23-studio Eitri knowledge + Dispatch->Main `:8815` relay), Push-to-Talk `.wav` + `whisper-large-v3-turbo-q5_0` + `Voice Reply` switch, quiet `10m` Dispatch keep-alive & clean SMS guard, feature telemetry, COO plans/variance, memory/desks, macOS `Eve.app`, iOS `EveIOSApp` |
 | **Eitri** | `/Users/Main/projects/Advanced Vibe Coding/eitri` | `v2.123.2` | 23 connected creative & content-pipeline studios (`01..23`: Score, Soundscapes, Layer Studio `.cmproj`/Markov compiler, Video, Storyboard 3D/2.5D, Voice, Speech, Format Translator, Writing, Press, Games, iOS, Social, Assets, Release Kit, Cutout, Code, Newsletter, Web, App, Distribution, Localization, Intelligence) with 1–12 simultaneous docked panes + Vault Relay closed-loop workflow |
 | **Grimnir** | `/Users/Main/projects/Advanced Vibe Coding/grimnir` | `1ab84d1` (`v1.6.0`) | Asset indexer, duplicate/broken-file & orphaned-app leftover audit, SSD hygiene, TrashGuard |
 | **Huginn + Munnin** | `/Users/Main/projects/Advanced Vibe Coding/huginn-munnin` | `d52991f` | Spec-first governance (`huginn_amend`, 6-layer `munnin_verify`, `huginn_bless`, `.spec/`) |
@@ -144,6 +144,8 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2026-12-30` (`eve v1.211.1` — Dispatch Housekeeping & Unconfigured SMS Poll Guard):** Guarded `poll_and_reply_once` (`sms_router.py`) + `run_sms_poll_loop` (`bg_loops.py`) to skip `eve_imessage_poll` when `allowed_handles` is empty while ticking schedules cleanly, eliminated `~17,280` daily failure logs in `actions.jsonl`, lowered Dispatch `OLLAMA_KEEP_ALIVE` (`30m` -> `10m` in `co.loptr.ollama.env.plist`), deleted stale `24.5 MB` `gateway.log`, removed duplicate `co.loptr.eitri.server.plist`, and quit `Mail.app` on Dispatch.
 
 - **`2026-12-30` (`Bifrost v2.2.0` — Batch 1: Settings `⌘,`, Google Search, Pure-Browser Splits, Vertical Tabs, Zen/Peek & Apple Passwords Bridge):** Added **`BifrostSettingsSlice`** (`⌘,`, search engine `Google`/`DuckDuckGo`/`Kagi`/`Perplexity`, `Horizontal`/`Vertical` sidebar tabs, YouTube Ad-Skipper + Fingerprint Jitter + Strict-Origin Referrer + Redirect Unwrap toggles, 1-click Cache Purge, and Apple `Passwords.app` `⇧⌘P` launcher); removed Bifrost's separate Keychain password vault so credentials stay solely in Apple Passwords + native macOS AutoFill (`Keep Login` isolated containers for trusted sessions); fixed `2-Col`/`2-Row`/`3-Pane` splits to open **pure browser tabs** with per-pane `+` buttons while `Eve`/`eitri` stack explicitly side-by-side only when clicked; added Zen Mode (`⇧⌘F`), Link Peek (`BifrostLinkPeekOverlay`), per-tab Mute & Zoom (`⌘+`/`⌘-`/`⌘0`), and logged full roadmap + RAM/CPU math in `docs/BIFROST_NEXT_FEATURES_REPORT.md` + `.spec/` (`431` SEIDR checks `0` errors, `BifrostTests` `24/24`, `verify_yggdrasil_contracts.py --live` green).
 
