@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2027-01-01` (as of `eve v1.229.0` + `eitri v2.127.0` + `EveIOSApp` / `lilith-ios v1.0.0` + `LilithApp` / `grimnir` search + Yggdrasil 7-app contract / `ALRA OS v5.0`)  
+> **Last Updated:** `2027-01-01` (as of `eve v1.231.0` + `eitri v2.127.0` + `EveIOSApp` / `lilith-ios v1.0.0` + `LilithApp` / `grimnir` search + Yggdrasil 7-app contract / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -146,6 +146,10 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2027-01-01` (`eve v1.231.0` `cbfb5c42` — Dispatch Terminal Tool `eve_dispatch_shell`, Follow-Up/Scraping Routing & Explicit Handoff Bypass):**
+  - **Root-Cause Audit:** Diagnosed why Eve kept asking before acting and telling the user to run Terminal commands on `dispatch` (`human_weight=0` but `gated=true` / `initiative_mode="human_assisted"` / `pause_level="all"` / `pause_before_patch=true`; zero shell tool; `"patch"` inside `"dispatch"` hijacked `routing_guide.py` + `orchestrator_policy.py` dropped short follow-ups to `qwen2.5:7b` with `tool_rounds: 0`; `feature_utilization.json` showed `70` of `226` tools logged since `2026-12-30` and `4/13` today's chat turns at `0` tool rounds).
+  - **Fixes Shipped & Synced (`cbfb5c42`):** Added `eve_dispatch_shell` in `slices/python_sandbox/dispatch_shell.py` (Dispatch-only, fails closed on `Main`, blocks destructive/credential/Main-SSH commands, scrubs env vars, redacts output, writes `crypto_audit_chain.jsonl` receipts); fixed `"patch"`-in-`"dispatch"` and SSD-before-scrape routing in `slices/provider_router/routing_guide.py`, kept scraping/terminal follow-ups escalated to `gemini-3.8-flash` (`orchestrator_policy.py`), suppressed gated/spec-lock pauses on `"just do it"` / `"stop asking"` (`local_router.py`, `media_clarifier.py`, `catalog.py`, `tool_guard.py`). Verified `442 passed` pytest, `qa_test_runner.py` (`26` slices, `<=800` lines), `882` SEIDR `0` errors, Munnin `100.0` (`run_20270101_233450_581` blessed `v1.231.0`), synced Dispatch `:8787`, and verified live `eve_dispatch_shell` on `dispatch.local`.
 
 - **`2027-01-01` (`eitri v2.127.0` `5e3fa6c` + `eve v1.229.0` `59f2e9dd` — Novita AI SFW Video/Enrichment/QA + Eitri Package-First Default):**
   - **Novita AI API Audit (Live Verified):** Confirmed Novita retired serverless image generation (`txt2img`, `FLUX`, `Z-Image`, `Qwen-Image` -> `404`) and open video models (`Wan 2.1–2.7`, `Kling`, `Seedance` -> `404`), leaving **zero** image generators (`autotrust/jev-27b-vl` is synchronous decision/QA only) and **SFW-only `MiniMax-H3` / `MiniMax-H3-Max`** video (rejects NSFW with HTTP `422`). Kept local `NoobAI-XL v1.1` untouched in Lilith so NSFW image generation does not break.
