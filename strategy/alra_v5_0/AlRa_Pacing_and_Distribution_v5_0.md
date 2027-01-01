@@ -17,7 +17,7 @@ Replaces rigid static hour spreadsheets with **4 generic signals per Desk** trac
 |---|---|---|---|
 | **LOPTR** (Studio & Incubator) | `10h / wk` | `4` public demos/videos/builds | Self-sustaining studio + 1+ graduated venture |
 | **OYELO** (Free Audio News) | `4h / wk` | `12` published podcast editions | Consistent multi-country daily/weekly listenership |
-| **PODIO** (Women's Sports Audio) | `4h / wk` | `6` published episodes | Core women's sports audience + merch test |
+| **Campeona** (Women's Sports Audio) | `4h / wk` | `6` published episodes | Core women's sports audience + merch test |
 | **MOGGY** (Slow Living & Rest) | `4h / wk` | `4` slow audio/print releases | Publication + calm physical good prototype |
 | **EVE** (Companion & Infra) | `4h / wk` | `4` reliability/UX releases | Autonomous daily studio companion |
 | **FRIDAY** (Personal Health/Edge) | `6h / wk` | `16` workout/study sessions | Consistent strength, health & AI frontier edge |

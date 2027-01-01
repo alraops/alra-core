@@ -5,7 +5,7 @@ description: ALRA LLC OS v5.0 entity firewalls, Distribution > Drafting priority
 
 # ALRA Ecosystem Rules (`v5.0`)
 
-1. **Distribution > Drafting:** Creative and technical work is only done when shipped to a real public audience (`MOGGY`, `OYELO`, `PODIO`, `LOPTR`), never left indefinitely in local drafts.
+1. **Distribution > Drafting:** Creative and technical work is only done when shipped to a real public audience (`MOGGY`, `OYELO`, `Campeona`, `LOPTR`), never left indefinitely in local drafts.
 2. **Strict Entity & Wing Firewalls:**
    - Never mix `MONDAY` (Figma day job) with `ALRA LLC` repos or files.
    - Never mix `NSFW` (`/Volumes/Extreme SSD/NSFW/`) with `ALRA Studio/` (`/Volumes/Extreme SSD/ALRA Studio/`).

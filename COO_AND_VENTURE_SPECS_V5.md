@@ -30,7 +30,7 @@ Upgrades the existing SQLite `coo_plans` / `coo_adjustments` engine in `~/.eve/p
    CREATE TABLE IF NOT EXISTS coo_synergies (
      id TEXT PRIMARY KEY,
      source_entity TEXT NOT NULL,   -- e.g. 'oyelo', 'moggy', 'loptr', 'hovering'
-     target_entity TEXT NOT NULL,   -- e.g. 'callisto', 'moggy_shop'
+     target_entity TEXT NOT NULL,   -- e.g. 'campeona' ('callisto'), 'moggy_shop'
      relation_type TEXT NOT NULL,   -- 'depends_on' | 'shares_pipeline' | 'cross_promotes' | 'monetizes_via'
      mechanism TEXT NOT NULL,       -- concrete link: e.g. 'YouTube end-screen + pinned comment -> sleep mask Shopify URL'
      metric_hook TEXT DEFAULT '',   -- e.g. 'utm_source=oyelo_podcast'
@@ -93,7 +93,7 @@ Bridges Eitri's existing `writing` actions (`writer.manage`, `writer.world_codex
 ### 4.2 Venture-Specific Pipeline Specs
 - **`OYELO` (Free Audio-First News):**
   - `mimir_scrape` + `fetch_rss` -> `composite_summarize` -> `pick_labeled_asset` (emotion-matched CC0 photos) -> `tts_render` + `podcast_stitch` -> `web_studio.news_podcast_player` upgrade (**Play single story** OR **Continuous Podcast Mode**, visible `"Reported by X, Y — Read original ->"` external links, SEO summary stored in `<script type="application/ld+json">` / backend index rather than cluttering UI) -> `dist.podcast_rss` upload -> `node_publish_and_rotate` (end-of-day archive) -> `web_publish` -> `health_verify` -> `analytics_ingest`.
-- **`Campeona` (`callisto`, Women's Sports):**
+- **`Campeona` (legacy slug `callisto` / fka `PODIO`, Women's Sports):**
   - Inherits entire `OYELO` audio/site/mobile pipeline **plus** two dedicated nodes:
     1. **`sports_scoreboard_sync`:** Fast 5–15 min diff-only poller (sports scores/schedules API + Mimir fallback) writing `scoreboard_live.json` (text/UI only—never triggers TTS).
     2. **`athlete_spotlight_research`:** Weekly workflow scanning rising women athletes -> multi-source timeline & fact verification -> drafts cited long-form biography script into `eitri/writing` -> produces deep-dive `dist.podcast_rss` episode.

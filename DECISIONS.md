@@ -1,6 +1,6 @@
 # DECISIONS — Append-Only Architecture & Strategy Log
 
-> Concise ADR log across `ALRA`, `EVE`, `LOPTR`, `MOGGY`, `OYELO`, `PODIO`, `Hovering`, `MONDAY`, `FRIDAY`, and `NSFW`. New entries go at the top.
+> Concise ADR log across `ALRA`, `EVE`, `LOPTR`, `MOGGY`, `OYELO`, `Campeona`, `Hovering`, `MONDAY`, `FRIDAY`, and `NSFW`. New entries go at the top.
 
 - **`2026-12-31` · `EVE` Forward-Advancing Canary Evolution (`v1.215.13`):** Replaced backward Canary Auto-Rollback with `canary_forward` in `eve/slices/model_arena/auto_loop.py`—when a newly promoted Champion receives `2` human 👎 within its first `5` uses (`CANARY_WINDOW = 5`, `CANARY_MAX_DOWNS = 2`), Eve immediately evolves and auto-promotes `Gen N+1` forward (`Gen 5 -> Gen 6 -> Gen 7...`) instead of reverting to an older downvoted Champion; Champions clearing the first `5` uses hold until `15` new cumulative human 👎 trigger the next forward generation.
 - **`2026-12-31` · `EVE` Agent Tournament Evolution & Auto-Promotion Rules (`v1.215.10`):** Instituted `15` un-evolved `human_feedback` 👎 threshold (`CHALLENGER_THUMBS_DOWN_THRESHOLD = 15`), `0s` wall-clock cooldown (`CHALLENGER_COOLDOWN_SEC = 0`), immediate auto-promotion on healthy Challenger spawn for objective categories (`general`, `coding`, `script`) or `auto_promote_all=True`, and `2`-in-`5` Canary Auto-Rollback covering both `"global"` and per-category champions.

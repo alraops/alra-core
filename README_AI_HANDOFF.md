@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2026-12-31` (as of `Bifrost v2.3.2` `.spec v1.0.1` / `eve v1.226.0` + `EveIOSApp` / `eitri v2.123.10` / `grimnir v1.8.3` / `Hovering Lab v1.147.14` / `ALRA OS v5.0`)  
+> **Last Updated:** `2026-12-31` (as of `Bifrost v2.3.2` `.spec v1.1.1` / `eve v1.227.6` + `EveIOSApp` / `eitri v2.124.1` / `grimnir v1.9.0` / `Hovering Lab v1.148.0` / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -23,7 +23,7 @@ Canonical business docs live at `/Users/Main/projects/Advanced Vibe Coding/ALRA-
     - **Incubating Media Ventures:**
       - **`MOGGY` (reborn from `Tuneout`):** Slow living, sleep/rest storytelling, publications, and future calm physical goods.
       - **`OYELO`:** Free, zero-paywall AI-assisted audio news podcasts (multi-country/LatAm).
-      - **`PODIO` (legacy slug alias `callisto`):** Women's sports audio-first media & future merchandise.
+      - **`Campeona` (legacy aliases `PODIO`, `callisto`):** Women's sports audio-first media & future merchandise.
   - **`MONDAY` (Walled Employer Desk):** Figma day job (`Work_monday/`). Never mixes IP, code, or files with `ALRA LLC`.
   - **`FRIDAY` (Personal OS):** Health, workouts, rest, continuous AI/tech edge learning, personal craft (writing/speaking/directing), relationships, and **strictly local-only** financial tracking (`~/.eve/progress.db`).
   - **`NSFW` (Completely Air-Gapped Private Realm):** Isolated Peach Mode memory (`slug='nsfw'`), `/Volumes/Extreme SSD/NSFW/`, blocked outbound external sends, and strict 1-hour auto-purge on casual/NSFW uploads.
@@ -99,7 +99,7 @@ All reusable apps/tools live directly inside `/Users/Main/projects/Advanced Vibe
   - Added **1-hour (`3600s`) NSFW TTL purge** (`purge_expired_nsfw_uploads`) on `/api/upload` + `media_provenance.jsonl` vs standard Dispatch retention for SFW uploads.
   - SMS bridge remains active strictly on the owner's allowlisted number; Slack integration is left inactive/optional.
 - **Dashboards & Pacing (`v1.181.0`):**
-  - 7 Desks (`EVE`, `LOPTR`, `MOGGY`, `OYELO`, `PODIO`, `FRIDAY`, `MONDAY`) unified around Time Invested (Donut chart), Created, Shipped Publicly, and Readiness in `~/.eve/progress.db`, queryable by Eve and exportable as CSV.
+  - 7 Desks (`EVE`, `LOPTR`, `MOGGY`, `OYELO`, `Campeona`, `FRIDAY`, `MONDAY`) unified around Time Invested (Donut chart), Created, Shipped Publicly, and Readiness in `~/.eve/progress.db`, queryable by Eve and exportable as CSV.
 
 ---
 
@@ -119,7 +119,7 @@ Whenever editing code in `eve`, `eitri`, `grimnir`, `seidr`, `loptr-deck`, or `h
 
 ## 6. Current Frontiers & What We're Exploring Next
 
-- Brainstorming and refining new product/content ideas under **`ALRA v5.0`** (`MOGGY`, `OYELO`, `PODIO`, `LOPTR`, `Hovering`) with focus on shipping to real public audiences rather than private drafting.
+- Brainstorming and refining new product/content ideas under **`ALRA v5.0`** (`MOGGY`, `OYELO`, `Campeona`, `LOPTR`, `Hovering`) with focus on shipping to real public audiences rather than private drafting.
 - End-to-end RunPod + Eitri test productions (`Script -> OpenPose Storyboard -> LUSTIFY!/FLUX Hero Anchor + Stills -> Wan 2.2 14B -> Kokoro -> LatentSync 1.5`) verifying timing, cost ledger accuracy, and zero-cross-contamination between `ALRA Studio/` and `NSFW/`.
 - Continuous hardening of Eve's multimodal photo/voice chat, Canvas stage approvals, and Dashboard pacing telemetry.
 
@@ -145,6 +145,10 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2026-12-31` (Portfolio-Wide `Campeona` Rename + ALRA Ventures Midjourney Stock Checklist — `eve v1.227.6`, `eitri v2.124.1`, `Bifrost v1.1.1`, `ALRA-core`, `LOPTR.co`, `ALRA`):**
+  - **Midjourney Stock Assets Checklist (`ALRA/STOCK_PROMPTS_CHECKLIST.html`):** Built 56 SFW Midjourney stock asset prompts across `Campeona` (12), `OYELO` (12), `LOPTR` (12 across unmerged `studio`, `trickster`, `loopean`), `MOGGY` (10), and `Hovering` (10) mapped to `/Volumes/Extreme SSD/ALRA Studio/Stock_Library/` for zero-VLM `stock_library.py` indexing.
+  - **`Campeona` Canonical Naming Across Docs & Apps (excluding `Hovering-Lab`/`Hovering`):** Updated `ALRA-core/` (`.agents/`, `strategy/alra_v5_0/`, `COO_AND_VENTURE_SPECS_V5.md`, `TOOL_INVENTORY_ALRA_V5.md`, `README_AI_HANDOFF.md`, `NOW.md`, `DECISIONS.md`) and `LOPTR.co/README_AI_HANDOFF.md` from `PODIO` to `Campeona`; updated `eve v1.227.6` (`desk_policy.py`, `ecosystem_guide_data.py`, `grimnir_proposals.py`, `check_guide_tooltips.py`, `progress_tracker`, `studio_playbook.py`, `templates.py`, SwiftUI `WorkflowsView.swift` / `EveIOSOpsView.swift` / `EveStudioOSStore.swift`, and tests; `425 passed` pytest, `53/53` Swift tests, `882` SEIDR `0` errors, Munnin `100.0` blessed, rebuilt `/Applications/Eve.app`, synced Dispatch `:8787`); updated `eitri v2.124.1` (`distribution`, `intelligence`, `localization`, `slice-registry.js`; `8 passed` pytest, Munnin `100.0` blessed); updated `Bifrost v1.1.1` (`BifrostSharedTypes.swift` `displayName: "Campeona"`; `BifrostTests` passed, Munnin `100.0`, rebuilt `/Applications/Bifrost.app`).
 
 - **`2026-12-31` (Batch 1+2 Ecosystem Hardening, Prerequisite Gating, Subscription-First SFW Routing & OpenRouter ZDR Peach Primary — `eve v1.227.5`, `eitri v2.124.0`, `Hovering-Lab v1.148.0`, `Bifrost v1.1.0`, `grimnir v1.9.0`):**
   - **`eve v1.227.5` (`+ OpenRouter ZDR Uncensored Peach Primary`):** Connected `thedrummer/cydonia-24b-v4.1` via OpenRouter with Zero Data Retention (`"provider": {"data_collection": "deny"}`), compacted prompt, `temperature >= 0.82`, and `tools` omission (avoiding Parasail ZDR `404`) as primary Peach Mode engine on Dispatch (`nsfw_openrouter_enabled: "true"`), keeping RunPod `32B` (`v1.227.4`) & local `7B` as fallback and keeping Gemini/Apple/SFW OpenRouter strictly blocked (`425/425` pytest, `882` SEIDR checks `0` errors).

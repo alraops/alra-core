@@ -27,7 +27,7 @@ ALRA LLC (Parent Holding — SFW)
 │   ├── Loopean Wing (Absorbed) ....... Separate wing: non-fiction video essays & deep dives (do NOT merge w/ Trickster)
 │   ├── MOGGY (Incubating) ............ Reborn from Tuneout: slow living, rest, sleep audio, publications & later physical goods
 │   ├── OYELO (Incubating) ............ Free, zero-paywall AI-assisted audio news podcasts (incl. LatAm/Venezuela beat)
-│   └── PODIO (Incubating; alias callisto) Women's sports audio-first media & future physical goods
+│   └── Campeona (Incubating; legacy PODIO/callisto) Women's sports audio-first media & future physical goods
 ├── MONDAY (Walled Employer Desk) ..... Figma day job runway only (strictly isolated IP)
 ├── FRIDAY (Personal OS) .............. Health, energy, reading/AI edge, craft (writing/speaking), relationships & local-only finance
 └── NSFW (Air-Gapped Private Realm) ... Completely separate from ALRA LLC & MONDAY

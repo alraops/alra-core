@@ -22,7 +22,7 @@ status: CANONICAL
   - **Incubating Media Ventures (graduating independently when ready):**
     - **`MOGGY` (reborn from `Tuneout`):** Content-first slow living, sleep/rest storytelling, publications, and future calm physical objects.
     - **`OYELO`:** Free, zero-paywall AI-assisted audio news podcasts across countries/beats (absorbing any non-proprietary news/geopolitics energy once scoped under `Folio58`).
-    - **`PODIO` (legacy slug alias `callisto`):** Women's sports audio-first coverage, community & future merchandise/goods.
+    - **`Campeona` (legacy aliases `PODIO`, `callisto`):** Women's sports audio-first coverage, community & future merchandise/goods.
 - **`MONDAY` (Walled Employer Desk):** Figma Technical Quality Specialist runway (`Work_monday/`). Zero cross-mixing with `ALRA LLC` ventures; cleanly archivable when independent revenue replaces salary.
 - **`FRIDAY` (Personal OS):** Physical health, rest/nutrition, continuous AI/tech learning ("staying on the edge"), personal craft (writing, public speaking, directing), relationships, and **strictly local-only** financial tracking.
 - **`NSFW` (Completely Independent Realm):** Air-gapped storage (`/Volumes/Extreme SSD/NSFW/`), encrypted vault backup, isolated Peach memory (`slug='nsfw'`), blocked outbound sends.
