@@ -1,7 +1,7 @@
-# YGGDRASIL_ECOSYSTEM_CONTRACT — 6-App Compatibility & Synchronized Update Governance
+# YGGDRASIL_ECOSYSTEM_CONTRACT — 7-App Compatibility & Synchronized Update Governance
 
-> **Effective:** `2026-12-30` (synced `2026-12-31` for `Bifrost v2.3.1` + `Eve v1.216.1` / `EveIOSApp 1.216.1`) · **Canonical Status:** Binding across the **Yggdrasil** ecosystem.
-> **Applies to:** `Seidr`, `Grimnir`, `eitri`, `Eve`, `Hovering Lab`, and `Bifrost`.
+> **Effective:** `2026-12-30` (synced `2027-01-01` for `Lilith v1.0.0` + `Eve v1.228.0`) · **Canonical Status:** Binding across the **Yggdrasil** ecosystem.
+> **Applies to:** `Seidr`, `Grimnir`, `eitri`, `Eve`, `Hovering Lab`, `Bifrost`, and `Lilith`.
 > **Explicitly Excluded:** **Published `Hovering.app`** (`127.0.0.1:8793`, repo `/Users/Main/projects/Advanced Vibe Coding/Hovering`). Published `Hovering` is shipped customer software and MUST remain untouched by Yggdrasil changes (any optional bridge with it lives strictly inside external add-ons such as `~/.hovering/addons/`).
 
 ---
@@ -17,6 +17,7 @@
 | 5 | **Hovering Lab** | Internal workspace hub (`Yggdrasil` Hub + `Keys & Macros` / optional `Hardware Deck` 36+6+6) | `/Users/Main/projects/Advanced Vibe Coding/Hovering-Lab` | `/Applications/Hovering Lab.app`, `co.hovering.lab` | `http://127.0.0.1:8796`, `hoveringlab://` | `~/.hovering-lab/loopback_token`, `~/.eve/hovering_lab_bridge.json` |
 | 6 | **Bifrost** | Standalone lightweight Swift 6 browser (`v2.3.1`: AI Protocol v2, uploads/downloads -> Grimnir `download.finished`, 28d Google/Apple SSO, continuous voice + Draft Pad, website-first autocomplete, `→ eitri`, hibernating tabs) | `/Users/Main/projects/Advanced Vibe Coding/Bifrost` | `/Applications/Bifrost.app`, `co.alra.bifrost` | `http://127.0.0.1:8794`, `bifrost://` | `~/.bifrost/loopback_token`, `~/.eve/browser_bridge.json` |
 | 6b *(Sub-service)* | **Mimir** | Eve-owned Dispatch headless WebKit scraper/automation daemon (`origin/mimir`, no GUI/Main install) | Dispatch (`origin/mimir`) | `~/.eve/bin/Mimir` (`co.alra.mimir` LaunchAgent on Dispatch) | Dispatch loopback `127.0.0.1:8797` (proxied via Eve `:8787`) | `~/.eve/mimir_token`, `~/.eve/mimir.json` |
+| 7 | **Lilith** | Standalone decoupled NSFW-exclusive companion (OpenRouter ZDR + RunPod `LUSTIFY!`/`Wan2.2` → `/NSFW/`). **Blind-bridge privacy invariant:** only exposes `/health`, metadata `/api/lilith/status`, Mac↔iOS note sync `:8799`, and SFW-scrubbed `~/.lilith/sfw_pulse.json`; never shares explicit chats, prompts, or `/NSFW/` paths with Eve or other siblings. | `/Users/Main/projects/Advanced Vibe Coding/lilith-ios` | `/Applications/Lilith.app` (`studio.alra.lilith.mac`) + `LilithApp` (`studio.alra.lilith.ios`) | `http://127.0.0.1:8799`, `lilith://` | `~/.lilith/bridge_token` (`X-Lilith-Token`) |
 
 > **Isolation Rule for Published `Hovering`:**
 > Published `Hovering` (`/Applications/Hovering.app`, bundle `co.bridgedeck.hovering`, port `:8793`, `~/.hovering/loopback_token`) is **NOT** a member of Yggdrasil. Neither `Hovering Lab` (`:8796`) nor `Bifrost` (`:8794`) may share its port, bundle ID, token path, or repo changes.

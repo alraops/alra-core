@@ -23,6 +23,7 @@ EXPECTED = {
     "eitri": "http://127.0.0.1:8815",
     "bifrost": "http://127.0.0.1:8794",
     "hovering_lab": "http://127.0.0.1:8796",
+    "lilith": "http://127.0.0.1:8799",
 }
 
 
@@ -35,12 +36,12 @@ def read_text(path: Path) -> str:
 def check_static() -> list[str]:
     failures: list[str] = []
 
-    # 1. All 6 member repos exist
-    for folder in ("seidr", "grimnir", "eitri", "eve", "Hovering-Lab", "Bifrost"):
+    # 1. All 7 member repos exist
+    for folder in ("seidr", "grimnir", "eitri", "eve", "Hovering-Lab", "Bifrost", "lilith-ios"):
         if not (ROOT / folder).is_dir():
             failures.append(f"Missing Yggdrasil repo directory: {ROOT / folder}")
 
-    # 2. Seidr app registry uses 8796 for hovering_lab and 8794 for bifrost
+    # 2. Seidr app registry uses 8796 for hovering_lab, 8794 for bifrost, and 8799 for lilith
     seidr_notif = read_text(ROOT / "seidr/Sources/VerifierEcosystem/EcosystemNotifier.swift")
     if 'id: "hovering_lab"' not in seidr_notif or ":8796" not in seidr_notif:
         failures.append("seidr EcosystemNotifier.swift missing hovering_lab :8796 mapping")
@@ -48,29 +49,31 @@ def check_static() -> list[str]:
         failures.append("seidr EcosystemNotifier.swift still maps hovering_lab to :8794 (must be :8796)")
     if 'id: "bifrost"' not in seidr_notif or ":8794" not in seidr_notif:
         failures.append("seidr EcosystemNotifier.swift missing bifrost :8794 mapping")
+    if 'id: "lilith"' not in seidr_notif or ":8799" not in seidr_notif:
+        failures.append("seidr EcosystemNotifier.swift missing lilith :8799 mapping")
 
-    # 3. Eve separates bifrost (:8794), hovering_lab (:8796), and published hovering (:8793)
+    # 3. Eve separates bifrost (:8794), hovering_lab (:8796), lilith (:8799), and published hovering (:8793)
     eve_eco = read_text(ROOT / "eve/slices/remote_gateway/ecosystem_routes.py")
-    for needle in ('"bifrost":', '"hovering_lab":', '"mimir":', "127.0.0.1:8796", "127.0.0.1:8815", "127.0.0.1:8797"):
+    for needle in ('"bifrost":', '"hovering_lab":', '"mimir":', '"lilith":', "127.0.0.1:8796", "127.0.0.1:8815", "127.0.0.1:8797", "127.0.0.1:8799"):
         if needle not in eve_eco:
             failures.append(f"eve ecosystem_routes.py missing {needle}")
     eve_hb = read_text(ROOT / "eve/slices/hovering_bridge/__init__.py")
     if "8796" not in eve_hb or "8793" not in eve_hb:
         failures.append("eve hovering_bridge/__init__.py missing 8796 vs 8793 separation")
 
-    # 4. eitri separates bifrost (:8794) and hovering_lab (:8796) and surfaces mimir
+    # 4. eitri separates bifrost (:8794) and hovering_lab (:8796) and surfaces mimir + lilith
     eitri_eco = read_text(ROOT / "eitri/shared/ecosystem_bridge.py")
-    for needle in ('"bifrost":', '"hovering_lab":', '"mimir":', "127.0.0.1:8796", "127.0.0.1:8815"):
+    for needle in ('"bifrost":', '"hovering_lab":', '"mimir":', '"lilith":', "127.0.0.1:8796", "127.0.0.1:8815", "127.0.0.1:8799"):
         if needle not in eitri_eco:
             failures.append(f"eitri ecosystem_bridge.py missing {needle}")
 
-    # 5. Grimnir probes :8794 & :8796 + mimir and protects hovering-lab + bifrost + mimir
+    # 5. Grimnir probes :8794 & :8796 & :8799 + mimir and protects hovering-lab + bifrost + mimir + lilith
     grim_eco = read_text(ROOT / "grimnir/Sources/GrimnirCoreKit/EcosystemBridge.swift")
-    for needle in ("127.0.0.1:8794", "127.0.0.1:8796", "127.0.0.1:8815", '"mimir"'):
+    for needle in ("127.0.0.1:8794", "127.0.0.1:8796", "127.0.0.1:8815", "127.0.0.1:8799", '"mimir"', '"lilith"'):
         if needle not in grim_eco:
             failures.append(f"grimnir EcosystemBridge.swift missing {needle}")
     grim_uninst = read_text(ROOT / "grimnir/Sources/GrimnirCoreKit/AppUninstallerService.swift")
-    for prot in ("hovering-lab", "co.hovering.lab", "bifrost", "co.alra.bifrost", "mimir", "co.alra.mimir"):
+    for prot in ("hovering-lab", "co.hovering.lab", "bifrost", "co.alra.bifrost", "mimir", "co.alra.mimir", "lilith", "studio.alra.lilith.mac"):
         if prot not in grim_uninst:
             failures.append(f"grimnir AppUninstallerService.swift missing {prot} orphan protection")
 
