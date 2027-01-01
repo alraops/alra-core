@@ -2,7 +2,7 @@
 
 > **Maintained Under:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/`
 > **Date:** `2026-12-31` (`eve v1.227.1` / `eitri v2.124.0` Verified Live Audit)
-> **Status:** Complete live audit across **Dispatch**, **Main**, **`/Volumes/Extreme SSD`**, **RunPod Serverless**, and **Cloud APIs**. **Nothing has been deleted yet** — unused models below are staged cleanly for your approval.
+> **Status:** Complete live audit across **Dispatch**, **Main**, **`/Volumes/Extreme SSD`**, **RunPod Serverless**, and **Cloud APIs**. **Tier 1 (`29.5 GB`) + Tier 2 (`32.5 GB`) = `62 GB` were PURGED on `2026-12-31` (`AI Models` shrunk `81 GB -> 19 GB`; Extreme SSD free space `705Gi -> 767Gi`).** Only Tier 3 optional items remain on standby.
 
 ---
 
