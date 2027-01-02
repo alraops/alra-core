@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2027-01-01` (as of `eve v1.231.0` + `eitri v2.127.0` + `EveIOSApp` / `lilith-ios v1.0.0` + `LilithApp` / `grimnir` search + Yggdrasil 7-app contract / `ALRA OS v5.0`)  
+> **Last Updated:** `2027-01-01` (as of `eve v1.231.4` + `eitri v2.127.0` + `EveIOSApp` / `lilith-ios v1.0.0` + `LilithApp` / `grimnir` search + Yggdrasil 7-app contract / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -146,6 +146,10 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2027-01-01` (`eve v1.231.4` `4b3e4313` — OpenRouter Qwen Primary Orchestration + Fixed Local Scrape Tool Budget):**
+  - Audited Dispatch `13`-day usage (`2,304` `eve_llm_generate` calls, `~177/day` average) and `external_ai_tasks.jsonl` multi-round token cost (`gemini-3.8-flash` averaged `~270k` input tokens / `$0.21` per task vs `qwen/qwen3.7-flash` at `$0.03/$0.13` per 1M); documented recommendation in `/Volumes/Extreme SSD/ALRA Studio/04 Documents & Scripts/EVE_ORCHESTRATION_STUDY.md` to keep 2-app architecture (`Eve :8787` + `Lilith :8799`), avoid a 3rd 7B middleman app, keep `$0` casual chat/file lookups on local `qwen2.5:7b`, and route heavy multi-tool orchestration/scraping/coding to OpenRouter Qwen first.
+  - Updated `slices/provider_router/orchestrator_policy.py` (OpenRouter first when `primary_provider`/`text_provider == "openrouter"` for `heavy_sfw` and RAM spill, keeping Gemini fallback + vision), fixed `compact_tools_for_local` (`routing_guide.py` `792` lines) to keep `eve_dispatch_shell`/`eve_alra_mirror`/`eve_alra_write` in the 6-tool offline scrape budget, updated Main & Dispatch `model_prefs.json` (`primary_provider="openrouter"`, `text_provider="local"`, `text_model="qwen/qwen3.7-flash"`), verified `445/445` pytest, `882` SEIDR `0` errors, Munnin `100.0` (`run_20270102_004643_291` blessed `v1.231.4`), synced Dispatch `:8787`, and verified live on Dispatch (`casual -> local/qwen2.5:7b 3.11s`, `scrape -> openrouter/qwen/qwen3.7-flash 5.83s`).
 
 - **`2027-01-01` (`eve v1.231.0` `cbfb5c42` — Dispatch Terminal Tool `eve_dispatch_shell`, Follow-Up/Scraping Routing & Explicit Handoff Bypass):**
   - **Root-Cause Audit:** Diagnosed why Eve kept asking before acting and telling the user to run Terminal commands on `dispatch` (`human_weight=0` but `gated=true` / `initiative_mode="human_assisted"` / `pause_level="all"` / `pause_before_patch=true`; zero shell tool; `"patch"` inside `"dispatch"` hijacked `routing_guide.py` + `orchestrator_policy.py` dropped short follow-ups to `qwen2.5:7b` with `tool_rounds: 0`; `feature_utilization.json` showed `70` of `226` tools logged since `2026-12-30` and `4/13` today's chat turns at `0` tool rounds).
