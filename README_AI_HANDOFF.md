@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2027-01-01` (as of `eve v1.231.4` + `eitri v2.127.0` + `EveIOSApp` / `lilith-ios v1.0.0` + `LilithApp` / `grimnir` search + Yggdrasil 7-app contract / `ALRA OS v5.0`)  
+> **Last Updated:** `2027-01-01` (as of `eve v1.231.5` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -146,6 +146,9 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2027-01-01` (`eve v1.231.5` `a62c6537` — Exclusive OpenRouter Qwen Default + Accurate Qwen/DeepSeek Cost Ledger):**
+  - Guarded `is_text_or_file_operation` (`slices/provider_router/__init__.py`) so `text_provider="openrouter"` never drops back to local `qwen2.5:7b`; added live OpenRouter pricing for `qwen/qwen3.7-flash` (`$0.03/$0.13`), `qwen/qwen4-35b-a3b` (`$0.02/$0.15`), and `deepseek/deepseek-v4.1-flash` (`$0.05/$0.24`) in `shared/external_cost_ledger.py`. Flipped Main & Dispatch `text_provider="openrouter"` (`qwen/qwen3.7-flash`), verified `446/446` pytest, `882` SEIDR `0` errors, Munnin `100.0` (`run_20270102_013548_875`), synced Dispatch `:8787`, and verified live on Dispatch (`'status'` + `'Find files...'` -> `openrouter/qwen/qwen3.7-flash`, `ollama ps` stayed `0.0 GB`).
 
 - **`2027-01-01` (Retired / Scrapped `Lilith` across iPhone & Macs):**
   - Uninstalled `studio.alra.lilith.ios` from `iPhone 17 Pro Max` (`00008150-000C60A20C21401C`), stopped `LilithMacApp` (`:8799`), deleted `/Applications/Lilith.app`, `~/.lilith` on Main & Dispatch, and macOS app caches/prefs, and moved `lilith-ios` to `/Users/Main/projects/Advanced Vibe Coding/_archive/lilith-ios`.
