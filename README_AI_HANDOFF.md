@@ -147,6 +147,11 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 
 ## 8. Living Update Log
 
+- **`2027-01-02` (`alra-mini-image` `frigg_v3` `140`-Image Distillation & `frigg-v3-standalone` Block-Weighted Fusion + `lilith-ios` `Original Prompt:` UI):**
+  - Added `HF_Storybook_Anime` (`20`) to `SFW_CURATED_ANIME_DIRS` (`140` curated images total: `110` HF anime + `30` approved SFW/NSFW) and trained **`frigg_v3.safetensors`** (`220` steps, `269.3s`, `final_loss: 0.25132`).
+  - Upgraded `merge_checkpoint.py` with block-weighted SDXL merging (`40%` Pony / `60%` Animagine on `down_blocks` + `mid_block` skeleton vs `88%` Animagine / `12%` Pony on `up_blocks` + `conv_out` + CLIP heavy anime style) + `fuse_lora(0.70)` -> `/Volumes/Extreme SSD/NSFW/alra-mini-image/models/frigg-v3-standalone/` (`6.47 GiB`, `0` NaNs across `1,680` UNet + `713` CLIP keys; `9/9` `pytest`).
+  - Updated `alra_ai_runner.py` (`_latest_frigg_standalone_dir()`) and `lilith-ios` (`PromptInspectBox` explicit **`Original Prompt:`** above **`Prompt Sent to AI:`** + full unwrapped lightbox + dynamic `latestStandaloneFriggModelDir()`; `15/15` `swift test`, `/Applications/Lilith.app` `4.2M` live on `:8799`).
+
 - **`2027-01-02` (`alra-mini-image` `merge_checkpoint.py` + `alra_ai_runner.py` + `lilith-ios` — Standalone `frigg-v2-standalone` Model Fusion):**
   - Built `src/alra_mini_image/merge_checkpoint.py` (`blend_state_dicts` float32 blending across UNet `1,680` keys, CLIP `196` keys, CLIP-2 `517` keys + PEFT `fuse_lora` + `unload_lora_weights` + finite tensor verification + NSFW air-gap enforcement; `9/9` `pytest`) and fused `0.65 Animagine XL 4.0 + 0.35 Pony Diffusion V6 XL + frigg_v2.safetensors (0.55)` into standalone `/Volumes/Extreme SSD/NSFW/alra-mini-image/models/frigg-v2-standalone` (`6.47 GiB`, zero runtime LoRAs required, strictly air-gapped outside `ALRA Studio/`).
   - Wired `frigg` subcommand + `_frigg_ready()` (`engines.frigg_sdxl`) and anti-double-bake guard into `/Volumes/Extreme SSD/ALRA Studio/AI Models/bin/alra_ai_runner.py`, and updated `lilith-ios` (`NSFWMediaClient`, `LilithMacMainApp`, `LilithCoreTests`; `15/15` `swift test`, rebuilt `/Applications/Lilith.app` `4.1M` live on `:8799`) so selecting `Frigg` dispatches directly to the fused standalone checkpoint.
