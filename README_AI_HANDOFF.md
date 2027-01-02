@@ -147,6 +147,11 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 
 ## 8. Living Update Log
 
+- **`2027-01-02` (`lilith-ios v1.2.0` Dual `🍑`/`☕` Modes, Continuous Generation, `👍`/`👎` Curation + `alra-mini-image` SDXL LoRA Distillation):**
+  - Diagnosed live `Lilith` stall (`step 12 of 34`, stuck `"running"` jobs `3F0A8531`/`9FAE5517`/`89B0C5D5`): stale `activeJob.status.isTerminal` lock in `LilithStore`, un-PID-filtered `.active_job.json` polling, single-match `extractRenderTag`, missed explicit tokens (`cleavage`, `thigh-high`, `sultry`), and prompt-status roleplay masking factual answers.
+  - Upgraded `lilith-ios` (`LilithModels`, `LilithPersona`, `ResponseGuard`, `OpenRouterClient`, `NSFWMediaClient`, `LilithStore`, `LilithMacMainApp`): added **`🍑 NSFW` / `☕ Coffee`** segmented & inline signal modes, `[LIVE_RUNNER_STATE]` job-truth priority, multi-tag `[ENGINE_RENDER: ...]` batch queuing, Continuous Generation switch, PID-checked progress updates, JSON-encoded `--loras-json`, **`👍 Approve` / `👎 Delete`** feedback curation into split air-gapped SSD folders, and direct LoRA training launch (`12/12` `swift test`, `/Applications/Lilith.app` `3.5M` verified live `:8799`).
+  - Built `alra-mini-image` `dataset_curator.py` + `train_lora.py` (PEFT + diffusers SDXL UNet LoRA trainer for `Animagine XL 4.0` / `Pony V6 XL` on MPS saving isolated SFW & NSFW `.safetensors`; `6/6` `pytest`). Sorted existing Lilith PNGs into `/Volumes/Extreme SSD/NSFW/03 Images & Design/lilith/` and staged `pending/` datasets (`SFW: 1 pending`, `NSFW: 3 pending`).
+
 - **`2027-01-01` (`eve v1.232.7` `9778e87b` — Read-Only Paths Never Silence Execution Nudge + `.venv` PATH Guidance):**
   - Updated `maybe_inject_execution_nudge` (`slices/provider_router/resourcefulness.py`) so prior `eve_alra_read` / `eve_alra_list` calls do not suppress the 3-probe `eve_dispatch_shell` execution nudge before a write/mirror tool runs; documented in `slices/provider_router/catalog.py` that `python3` in `eve_dispatch_shell` already resolves to `.venv/bin/python3` (eliminating `find /` timeouts and 1-URL-per-turn probes). Verified `452/452` pytest, `qa_test_runner.py` (`6/6` gates), `883` SEIDR (`0` errors), Munnin `100.0` (`run_20270102_061126_647` blessed `v1.232.7`), and synced Dispatch `:8787`.
 
