@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2027-01-01` (as of `eve v1.232.7` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
+> **Last Updated:** `2027-01-02` (as of `eve v1.232.8` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -146,6 +146,11 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2027-01-02` (`eve v1.232.8` — Dual-Actor Tier A–C Behavioral Suite `56/56` Live + 5 Closed-Loop Bug Fixes):**
+  - Created comprehensive dual-actor (`User Ops` + `Antigravity/Background Ops`) behavioral test plan (`EVE_TOOL_BEHAVIOR_TEST_PLAN.md`), contract tests (`tests/test_tool_behavior_contracts_v232.py`), and live Dispatch replay/red-team runner (`scripts/run_eve_behavior_suite.py`) covering all `234` registered tools + `214` Eitri actions.
+  - Closed-loop test run uncovered and fixed 5 real bugs: expanded `_FAKE_SCRAPE_QUANTITY_RE` (`resourcefulness.py`), blocked false `eve_schedule_create` recovery on inspect/negated prompts (`loop_recovery.py`), enforced General-Desk (`desk is None`) `DESK_APPROVAL_REQUIRED` gating on `eve_imessage_send`/`eve_mail_send` (`desk_policy.py`), returned `ok=True` project listings when `eve_project_status` omits `slug` (`shared_workspace/__init__.py`), and escalated multi-step shell+fetch+mirror prompts to `gemini-3.8-flash` (`orchestrator_policy.py`) with HTTP `User-Agent` & `eve_memory_search` guidance (`catalog.py`).
+  - Re-ran live Dispatch `:8787` (`52/56 -> 56/56` passed, `0` failures in `EVE_TOOL_BEHAVIOR_TEST_RESULTS.md`), `457/457` pytest, `qa_test_runner.py` (`6/6` gates), `883` SEIDR (`0` errors), and Munnin `100.0` (`run_20270102_073959_627` blessed `v1.232.8`).
 
 - **`2027-01-02` (`lilith-ios v1.2.0` Dual `🍑`/`☕` Modes, Continuous Generation, `👍`/`👎` Curation + `alra-mini-image` SDXL LoRA Distillation):**
   - Diagnosed live `Lilith` stall (`step 12 of 34`, stuck `"running"` jobs `3F0A8531`/`9FAE5517`/`89B0C5D5`): stale `activeJob.status.isTerminal` lock in `LilithStore`, un-PID-filtered `.active_job.json` polling, single-match `extractRenderTag`, missed explicit tokens (`cleavage`, `thigh-high`, `sultry`), and prompt-status roleplay masking factual answers.
