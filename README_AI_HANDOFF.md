@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2027-01-01` (as of `eve v1.231.6` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
+> **Last Updated:** `2027-01-01` (as of `eve v1.231.7` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -146,6 +146,9 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2027-01-01` (`eve v1.231.7` `9a6fb42c` — Always-Pinned `about/rules.md` Slot & Ask-Before-Saving Protocol):**
+  - Added `"rules": "rules.md"` to `ABOUT_FILES`/`about_keys` (`shared/memory_store.py`, keeping last `12` rules up to `320` chars untruncated), normalized `*rule*`/`*workflow*`/`*guideline*` into `"rules"`, enforced strict category `enum` on `eve_memory_remember` (`slices/memory_bridge/__init__.py`), added ask-before-saving confirmation directive in `catalog.py`, migrated Dispatch `mem_48d547ef26` into `about/rules.md`, verified `448/448` pytest + `882` SEIDR `0` errors + Munnin `100.0` (`run_20270102_015739_827`), and verified live `[RULES]` injection on Dispatch `:8787`.
 
 - **`2027-01-01` (`glyph` `da21851` — From-Scratch MLX Text AI Scaffold + SSD Artifact Store):**
   - Created `/Users/Main/projects/Advanced Vibe Coding/glyph/` (byte-level BPE tokenizer, GQA + RoPE + SwiGLU Transformer in `mlx==0.33.0`, `uint16` `numpy.memmap` shard loader, `bfloat16` AdamW trainer, KV-cached generator, `glyph` CLI) paired with `/Volumes/Extreme SSD/ALRA Studio/AI Models/glyph/` (`datasets/`, `tokenizers/`, `checkpoints/`, `evals/`, `configs/`). Verified `3/3` pytest (`3.34s`), `glyph doctor` (`Device(gpu, 0)`), and M4 Max training benchmarks (`nano` 4.46M `189k tok/s` `0.83 GB` RAM; `fast` 19.80M `54.8k tok/s` `1.59 GB` RAM; `small` 78.66M `14.5k tok/s` `3.56 GB` RAM).
