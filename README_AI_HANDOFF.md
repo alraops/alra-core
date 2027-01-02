@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2027-01-01` (as of `eve v1.232.3` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
+> **Last Updated:** `2027-01-01` (as of `eve v1.232.4` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -146,6 +146,9 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2027-01-01` (`eve v1.232.4` `67b97435` — `.jsonl` Training Manifest Allowlist & `eve_dispatch_shell` Process-Group Timeout Cleanup):**
+  - Added `.jsonl` with line-by-line JSON validation to `_DOC_EXTENSIONS` (`shared/media_safety.py`) so `manifest.jsonl` caption/license datasets mirror cleanly to Extreme SSD; updated `slices/python_sandbox/dispatch_shell.py` (`Popen(start_new_session=True)` + `os.killpg(..., SIGKILL)` on timeout, ceiling raised `120s -> 240s`) to prevent orphaned child processes; installed `datasets==5.2.0`, `huggingface-hub==2.9.0`, and `pyarrow==27.0.0` in Dispatch `.venv`. Verified `452/452` pytest, `qa_test_runner.py` (`6/6` gates), `883` SEIDR (`0` errors), Munnin `100.0` (`run_20270102_054306_504` blessed `v1.232.4`), and synced Dispatch `:8787`.
 
 - **`2027-01-01` (`Lilith v1.1.0` + Main Image AI Pipeline — `Animagine XL 4.0` + `Pony Diffusion V6 XL`):**
   - Installed `cagliostrolab/animagine-xl-4.0` (`6.94 GB` diffusers -> `/Volumes/Extreme SSD/ALRA Studio/AI Models/models/animagine-xl-4.0`) and `AstraliteHeart/pony-diffusion-v6` (`6.5 GB` `v6.safetensors` -> `/Volumes/Extreme SSD/ALRA Studio/AI Models/models/pony-v6-sdxl`).
