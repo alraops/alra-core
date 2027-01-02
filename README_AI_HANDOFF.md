@@ -147,6 +147,10 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 
 ## 8. Living Update Log
 
+- **`2027-01-02` (`alra-mini-image` `merge_checkpoint.py` + `alra_ai_runner.py` + `lilith-ios` — Standalone `frigg-v2-standalone` Model Fusion):**
+  - Built `src/alra_mini_image/merge_checkpoint.py` (`blend_state_dicts` float32 blending across UNet `1,680` keys, CLIP `196` keys, CLIP-2 `517` keys + PEFT `fuse_lora` + `unload_lora_weights` + finite tensor verification + NSFW air-gap enforcement; `9/9` `pytest`) and fused `0.65 Animagine XL 4.0 + 0.35 Pony Diffusion V6 XL + frigg_v2.safetensors (0.55)` into standalone `/Volumes/Extreme SSD/NSFW/alra-mini-image/models/frigg-v2-standalone` (`6.47 GiB`, zero runtime LoRAs required, strictly air-gapped outside `ALRA Studio/`).
+  - Wired `frigg` subcommand + `_frigg_ready()` (`engines.frigg_sdxl`) and anti-double-bake guard into `/Volumes/Extreme SSD/ALRA Studio/AI Models/bin/alra_ai_runner.py`, and updated `lilith-ios` (`NSFWMediaClient`, `LilithMacMainApp`, `LilithCoreTests`; `15/15` `swift test`, rebuilt `/Applications/Lilith.app` `4.1M` live on `:8799`) so selecting `Frigg` dispatches directly to the fused standalone checkpoint.
+
 - **`2027-01-02` (`lilith-ios v1.2.15` `8a04290` + `alra-mini-image` `1cd8bbc` — Unified `Frigg` Menu & `frigg_v2` `117`-Image Distillation):**
   - Renamed unified LoRA to `Frigg` (`frigg_v1` -> upgraded to `frigg_v2`), removed duplicate Model/LoRA dropdowns across `Lilith Chat` & `Create & Jobs` into one clear selector (`Frigg` default, `Pony V6`, `Animagine`, `Animagine / Pony Mix`), and added wrapped `PromptInspectBox` (`raw_prompt` + `enriched_prompt` + engine/LoRA) across Chat, `Pending`, `Job Updates`, and `Generated Outputs` (`15/15` `swift test`).
   - Wired `HF_anime_cc0` (`50`), `HF_Watercolor_Anime` (`20`), and `HF_mirav_anime_synthetics` (`20`) via `.jsonl` caption extraction and SHA-256 deduplication (`8/8` `pytest`), and added `overnight_batch.py` (`4:1` SFW Animagine : Pony V6 alternating queue).
