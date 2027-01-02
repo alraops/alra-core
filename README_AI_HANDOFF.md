@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2027-01-02` (as of `eve v1.232.8` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
+> **Last Updated:** `2027-01-02` (as of `eve v1.232.9` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -146,6 +146,10 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2027-01-02` (`eve v1.232.9` `ded1ee1f` — 150-Check Wave 2+3 Live Dual-Actor, Real-Web Click/Scrape, Recovery & Red-Team Suite + 10 Fixes):**
+  - Executed `150`-check live battery (`scripts/run_eve_behavior_wave2.py`) across User Ops (`/api/chat`), Antigravity/Background Ops (`/mcp`), real Mimir interactive clicks/screenshots (`example.com -> iana.org/help/example-domains`, BBC screenshot), live BBC/Axios/Politico/Austin Weather, Eitri audio/gates, and Red-Team SSRF/path-lock probes, iterating fixes on Dispatch `:8787` until **`150/150` passed (`0` failures, `499.8s`)**.
+  - Fixed `check_video_skip_gates` + `wrap_project_tool_executor` `skip_gates` enforcement & immediate `PREREQUISITE_GATING_ACTIVE` loop halt across both `openai_compat` and `_run_gemini`, `novita -> gemini_veo/openrouter` package fallback, Main SSH `scan_stock_library` + `eve_grimnir_search` + `AI Models/` pruning in `ssd_inspect_remote_or_local`, `AI Models/` write/delete/move lock + relative path fix in `is_protected_ai_models_path`, audio/film-score exclusion in `is_video_generation_prompt`, `_resolve_wid` & `"tool"` shorthand in DAG workflows, RSS XML parsing in `eve_web_interact` + empty-body `web_recovery` guard, and `PermissionError` resilience on `~/Documents/Deck-Workspace/projects`. Verified `471/471` pytest, `qa_test_runner.py` (`6/6` gates), `883` SEIDR (`0` errors), and Munnin `100.0` (`run_20270102_100140_014` blessed `v1.232.9`). Note: Dispatch headless `launchd` `python3.12` began hitting macOS `Documents` TCC (`EPERM` listing pre-existing `~/Documents/Deck-Workspace/projects` dirs); `eve_context_list` and `/api/status` now degrade cleanly instead of HTTP 500, pending macOS GUI `Files & Folders -> Documents` permission on Dispatch.
 
 - **`2027-01-02` (`lilith-ios` + Extreme SSD — Disassembled `alra-mini-image` & Uninstalled Extra Image Models, Connected Exclusively to `NoobAI-XL 1.0`):**
   - Disassembled custom `Frigg` / LoRA generation pipeline: deleted `/Volumes/Extreme SSD/NSFW/alra-mini-image` (`6.7G` including `frigg-v5-standalone` & `frigg_v1..v5` LoRAs), removed `alra-mini-image/.venv` (`848M`) and retired `alra-mini-image` source repo into `_archive/alra-mini-image/`.
