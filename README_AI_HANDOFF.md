@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2027-01-01` (as of `eve v1.232.5` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
+> **Last Updated:** `2027-01-01` (as of `eve v1.232.6` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -146,6 +146,9 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2027-01-01` (`eve v1.232.6` `60bd1473` — HuggingFace Raw-Repo Fallback & Openverse 429 Failover):**
+  - Updated `slices/provider_router/catalog.py` (`Tier 1`) so whenever `datasets.load_dataset` lacks image columns/bytes (`mirav/anime-synthetics`, `anokimchen/100k_BW_illustrations_i2i`), Eve lists files with `huggingface_hub.HfApi().list_repo_files(..., repo_type='dataset')` + downloads raw `.png`/`.txt` pairs via `hf_hub_download`; added automatic failover from Openverse `429` (`anon_search=0`) to `drawthingsai/megalith-10m`, `common-canvas`, NGA/Smithsonian, `api.polyhaven.com`, and Kenney/Quaternius CC0 portals. Verified `452/452` pytest, `qa_test_runner.py` (`6/6` gates), `883` SEIDR (`0` errors), Munnin `100.0` (`run_20270102_060521_011` blessed `v1.232.6`), and synced Dispatch `:8787`.
 
 - **`2027-01-01` (`eve v1.232.5` `9afd24f1` — Preserve Mirrored SSD Paths in Eve Replies & Verified CC0 Training Starter Bundle):**
   - Added `"alra_studio_path"` alongside `"dest_path"` in `eve_alra_mirror` (`slices/shared_workspace/__init__.py`), added `"dest_path"` to `collect_output_paths` (`tool_guard.py`) and `_collect_grounded_paths` (`loop_recovery.py`), and allowed subpaths strictly inside verified `eve_alra_mirror` destination roots in `sanitize_hallucinated_local_media_refs` so Eve stops stripping her own real SSD paths; verified `452/452` pytest, `qa_test_runner.py` (`6/6` gates), `883` SEIDR (`0` errors), Munnin `100.0` (`run_20270102_055521_707` blessed `v1.232.5`), and synced Dispatch `:8787`. Completed multi-turn CC0 collection directly through Eve (`gemini-3.8-flash` + `gemini-3.1-pro-preview`): `154` verified CC0/PD images + 7 `manifest.jsonl` files + `DATASETS_INDEX.md` inside `/Volumes/Extreme SSD/ALRA Studio/03 Images & Design/AI_Training_CC0/` (AIC `25`, CMA `20`, HF Anime CC0 `50`, HF OpenGameArt CC0 `20`, HF PD12M `15`, Met Museum `15`, Wikimedia Commons `9`).
