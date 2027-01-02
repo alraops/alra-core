@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2027-01-01` (as of `eve v1.232.6` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
+> **Last Updated:** `2027-01-01` (as of `eve v1.232.7` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -146,6 +146,9 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2027-01-01` (`eve v1.232.7` `9778e87b` — Read-Only Paths Never Silence Execution Nudge + `.venv` PATH Guidance):**
+  - Updated `maybe_inject_execution_nudge` (`slices/provider_router/resourcefulness.py`) so prior `eve_alra_read` / `eve_alra_list` calls do not suppress the 3-probe `eve_dispatch_shell` execution nudge before a write/mirror tool runs; documented in `slices/provider_router/catalog.py` that `python3` in `eve_dispatch_shell` already resolves to `.venv/bin/python3` (eliminating `find /` timeouts and 1-URL-per-turn probes). Verified `452/452` pytest, `qa_test_runner.py` (`6/6` gates), `883` SEIDR (`0` errors), Munnin `100.0` (`run_20270102_061126_647` blessed `v1.232.7`), and synced Dispatch `:8787`.
 
 - **`2027-01-01` (`eve v1.232.6` `60bd1473` — HuggingFace Raw-Repo Fallback & Openverse 429 Failover):**
   - Updated `slices/provider_router/catalog.py` (`Tier 1`) so whenever `datasets.load_dataset` lacks image columns/bytes (`mirav/anime-synthetics`, `anokimchen/100k_BW_illustrations_i2i`), Eve lists files with `huggingface_hub.HfApi().list_repo_files(..., repo_type='dataset')` + downloads raw `.png`/`.txt` pairs via `hf_hub_download`; added automatic failover from Openverse `429` (`anon_search=0`) to `drawthingsai/megalith-10m`, `common-canvas`, NGA/Smithsonian, `api.polyhaven.com`, and Kenney/Quaternius CC0 portals. Verified `452/452` pytest, `qa_test_runner.py` (`6/6` gates), `883` SEIDR (`0` errors), Munnin `100.0` (`run_20270102_060521_011` blessed `v1.232.6`), and synced Dispatch `:8787`.
