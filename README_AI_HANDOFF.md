@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2027-01-01` (as of `eve v1.231.7` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
+> **Last Updated:** `2027-01-01` (as of `eve v1.231.8` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -146,6 +146,9 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2027-01-01` (`eve v1.231.8` `02610bac` — 3-Phase Discovery -> Probe -> Auto-Fallback Scraping Protocol & Proactive Blocker Alerts):**
+  - Updated `catalog.py` (`build_runtime_note`) so scrapers discover 4–6 candidate sources first via `eve_web_search`, iterate through every candidate sequentially inside `eve_dispatch_shell`/`mimir`, auto-advance past `403`/empty/off-topic hosts instead of quitting on Wikimedia Commons alone, and emit proactive blocker alerts (`eve_ecosystem_event` + explicit blocker reporting); added `"eve_ecosystem_event"` to `_CLOUD_CORE_TOOLS` (`routing_guide.py`); added `"critical"` severity + `register_ecosystem_listener` (`shared/ecosystem_bus.py`) wired into `gateway_app.py` WebSocket `ecosystem.event` push broadcasts (`wip_alerts.jsonl` logging + `ops_tools.py`/`ecosystem_routes.py`); verified `449/449` pytest, `882` SEIDR `0` errors, Munnin `100.0` (`run_20270102_020648_806`), and synced Dispatch `:8787`.
 
 - **`2027-01-01` (`eve v1.231.7` `9a6fb42c` — Always-Pinned `about/rules.md` Slot & Ask-Before-Saving Protocol):**
   - Added `"rules": "rules.md"` to `ABOUT_FILES`/`about_keys` (`shared/memory_store.py`, keeping last `12` rules up to `320` chars untruncated), normalized `*rule*`/`*workflow*`/`*guideline*` into `"rules"`, enforced strict category `enum` on `eve_memory_remember` (`slices/memory_bridge/__init__.py`), added ask-before-saving confirmation directive in `catalog.py`, migrated Dispatch `mem_48d547ef26` into `about/rules.md`, verified `448/448` pytest + `882` SEIDR `0` errors + Munnin `100.0` (`run_20270102_015739_827`), and verified live `[RULES]` injection on Dispatch `:8787`.
