@@ -147,6 +147,11 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 
 ## 8. Living Update Log
 
+- **`2027-01-02` (`lilith-ios` + Extreme SSD — Disassembled `alra-mini-image` & Uninstalled Extra Image Models, Connected Exclusively to `NoobAI-XL 1.0`):**
+  - Disassembled custom `Frigg` / LoRA generation pipeline: deleted `/Volumes/Extreme SSD/NSFW/alra-mini-image` (`6.7G` including `frigg-v5-standalone` & `frigg_v1..v5` LoRAs), removed `alra-mini-image/.venv` (`848M`) and retired `alra-mini-image` source repo into `_archive/alra-mini-image/`.
+  - Uninstalled unused image models (`animagine-xl-4.0` `6.6G`, `pony-v6-sdxl` `6.5G`, `z-image-turbo-4bit` `5.6G`, `loras` `1.2G`) while extracting lightweight JSON/tokenizer configs (`24M`) into `/Volumes/Extreme SSD/ALRA Studio/AI Models/models/sdxl-config/` (`alra_ai_runner.py` updated so `NoobAI-XL-v1.0.safetensors` `6.5G` loads 100% offline).
+  - Rewired `lilith-ios` (`NSFWMediaClient`, `LilithPersona`, `ResponseGuard`, `LilithStore`, `LilithMacMainApp`, `LilithCoreTests`) exclusively to `NoobAI-XL 1.0` (`[NOOBAI_RENDER: ...]`, single `NoobAI-XL 1.0` picker, removed `Animagine`/`Pony`/`Frigg`/`Mix` and `alra-mini-image` training UI), verified `15/15` `swift test`, live `832×1216` `NoobAI-XL 1.0` render (`51.38s`), and rebuilt `/Applications/Lilith.app` (`4.0M`, `:8799/health` ok).
+
 - **`2027-01-02` (`alra-mini-image` + `alra_ai_runner.py` + `lilith-ios` — Pure Animagine + Pose LoRA `frigg-v5-standalone`):**
   - Diagnosed mottled fabric-like skin spots across `frigg-v4-standalone` and candidate UNet merges (`75/25 Animagine/Pony`): any raw UNet weight averaging with `Pony` or `NoobAI` plus `HF_Watercolor_Anime` dataset bias degraded `Animagine XL 4.0`'s smooth cel shading.
   - Updated `dataset_curator.py` and `train_lora.py` (`10/10` `pytest`) to drop `HF_Watercolor_Anime` by default, added `sanitize_training_caption`, quarantined `5` mottled/distorted renders from `lilith_nsfw/approved` to `rejected`, backfilled `10` missing/placeholder `.txt` captions (`119` clean samples), and trained **`frigg_v5.safetensors`** directly on `Animagine XL 4.0` (`220` steps, `317.3s`, finite `final_loss: 0.19597`).
