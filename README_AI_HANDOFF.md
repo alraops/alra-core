@@ -147,6 +147,9 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 
 ## 8. Living Update Log
 
+- **`2027-01-01` (`glyph` `da21851` — From-Scratch MLX Text AI Scaffold + SSD Artifact Store):**
+  - Created `/Users/Main/projects/Advanced Vibe Coding/glyph/` (byte-level BPE tokenizer, GQA + RoPE + SwiGLU Transformer in `mlx==0.33.0`, `uint16` `numpy.memmap` shard loader, `bfloat16` AdamW trainer, KV-cached generator, `glyph` CLI) paired with `/Volumes/Extreme SSD/ALRA Studio/AI Models/glyph/` (`datasets/`, `tokenizers/`, `checkpoints/`, `evals/`, `configs/`). Verified `3/3` pytest (`3.34s`), `glyph doctor` (`Device(gpu, 0)`), and M4 Max training benchmarks (`nano` 4.46M `189k tok/s` `0.83 GB` RAM; `fast` 19.80M `54.8k tok/s` `1.59 GB` RAM; `small` 78.66M `14.5k tok/s` `3.56 GB` RAM).
+
 - **`2027-01-01` (`eve v1.231.6` `13f8075c` — Dispatch Shell `.venv` PATH Fix, Scrape API Guidance & Anti-Fabricated-Progress Guard):**
   - Fixed `slices/python_sandbox/dispatch_shell.py` (`zsh -c` non-login + explicit `VIRTUAL_ENV`) so `.venv/bin/python3` stays ahead of macOS `path_helper`, installed `requests 2.34.2` + `bs4 4.15.0` on Dispatch `.venv`, updated `catalog.py` to keep scrapers off desktop Bifrost/Pinterest SPA loops, and hardened `ops_followthrough.py` (`_DIAG_STATUS_CORE_RE` + `_FAKE_PROGRESS_CLAIM_RE`) to block invented percentages/background progress when `0` WIP jobs exist. Verified `447/447` pytest, `882` SEIDR `0` errors, Munnin `100.0` (`run_20270102_014214_735`), synced Dispatch `:8787`.
 
