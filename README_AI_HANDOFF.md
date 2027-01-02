@@ -2,7 +2,7 @@
 
 > **Canonical Git Source:** `/Users/Main/projects/Advanced Vibe Coding/ALRA-core/README_AI_HANDOFF.md` (symlinked at `/Users/Main/projects/Advanced Vibe Coding/README_AI_HANDOFF.md`)  
 > **Companion Core Files:** [NOW.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/NOW.md) · [DECISIONS.md](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/DECISIONS.md) · [alra_v5_0/](/Users/Main/projects/Advanced%20Vibe%20Coding/ALRA-core/strategy/alra_v5_0)  
-> **Last Updated:** `2027-01-01` (as of `eve v1.232.2` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
+> **Last Updated:** `2027-01-01` (as of `eve v1.232.3` + `eitri v2.127.0` + `EveIOSApp` + `grimnir` search + Yggdrasil ecosystem / `ALRA OS v5.0`)  
 > **Rule for Every AI Session:** Use **1 Task = 1 Fresh Chat**. Read `NOW.md` + this file (plus the target repo's `README_AI_HANDOFF.md` & `git log -n 5`) at session start instead of keeping multi-week conversations. Whenever meaningful work finishes, update `README_AI_HANDOFF.md` (and `NOW.md` / `DECISIONS.md` if strategic), append a short bullet to **§8 Living Update Log**, and commit cleanly. Never store API keys, tokens, or secrets in any Git repo (`env-vars-copy.txt` lives locked at `~/.eve/env-vars-copy.txt`).
 
 ---
@@ -146,6 +146,9 @@ bash "/Users/Main/projects/Advanced Vibe Coding/eve/scripts/sync_dispatch.sh"
 ---
 
 ## 8. Living Update Log
+
+- **`2027-01-01` (`eve v1.232.3` `0e92519c` — Anti-Probe-Spam Execution Nudge & One-Shot Scrape-Mirror Guidance):**
+  - Added `maybe_inject_execution_nudge` (`slices/provider_router/resourcefulness.py`, wired into `openai_compat.py` + `_run_gemini` in `slices/provider_router/__init__.py`) to stop models from burning 12 turns on repeated `eve_alra_list` (`>=2`) or print-only `eve_dispatch_shell` (`>=3`) calls with zero saved outputs; tightened `slices/provider_router/catalog.py` `(1)` & `(2)` to cap folder scans at 1, filter `archive.org` via `mediatype:(texts OR image)`, ignore branding icons, and execute combined download+validation+`eve_alra_mirror` inside rounds 2–3. Verified `452/452` pytest, `qa_test_runner.py` (`6/6` gates), `883` SEIDR (`0` errors), Munnin `100.0` (`run_20270102_051919_335` blessed `v1.232.3`), and synced Dispatch `:8787`.
 
 - **`2027-01-01` (`eve v1.232.2` `59652666` — Canonical Artist Source Ranking & Fan-Art Exclusion):**
   - Updated `_filter_safe_results` (`slices/web_browser/__init__.py`) to exclude `deviantart.com`, `artstation.com`, and unverified `imgur.com` dumps by default on canonical artist/comic reference searches (unless explicitly named in the query) while ranking curated/archival/editorial sources first (`archive.org`, `lambiek.net`, `en.wikipedia.org`, `commons.wikimedia.org`, `comicartfans.com`, `ha.com`, `openverse.org`, `pinterest.com`/`i.pinimg.com`); updated `catalog.py` discovery guidance and saved permanent rule `mem_c0e05bdc00` on Dispatch `~/.eve/about/rules.md`. Verified `452/452` pytest, `qa_test_runner.py` (`6/6` gates), `883` SEIDR (`0` errors), Munnin `100.0` (`run_20270102_045037_507` blessed `v1.232.2`), and synced Dispatch `:8787`.
